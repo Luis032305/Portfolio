@@ -14,7 +14,7 @@ const profile = {
   linkedin: "https://www.linkedin.com/in/luis-adrian-madlangbayan-7ab5a42b2/",
   available: true,
   photo: "luisformal.jpg", // your photo's file name inside assets/images/profile
-  summary: "Aspiring software engineer studying BS Information Technology at San Sebastian College Recoletos de Cavite. I build desktop and web systems in Java, C#, Python and C, and I've completed Cisco and Saylor Academy courses in networking, operating systems, data structures and software engineering."
+  summary: "Aspiring software engineer studying BS Information Technology at San Sebastian College Recoletos de Cavite. I have led development on group projects in Java, C#, Python and C, and I've completed Cisco and Saylor Academy courses in networking, operating systems, data structures and software engineering."
 };
 
 // Skill groups shown on the Home, About and Resume pages (icon: code, globe, server or tools)
@@ -31,7 +31,7 @@ const experience = [
     type: "education", date: "2022 – Present", title: "BS Information Technology", org: "San Sebastian College Recoletos de Cavite", place: "Cavite City",
     points: [
       "Coursework in programming, data structures, databases, networking, operating systems and information security.",
-      "Built group systems for school and small-business scenarios in Java, C#, Python and C."
+      "Main developer on group systems for school and small-business scenarios in Java, C#, Python and C."
     ]
   },
   {
@@ -90,32 +90,32 @@ const projects = [
   },
   {
     title: "Comicborne", category: "Software", year: "", featured: true,
-    desc: "A comics store and management system with user accounts, a credits wallet, a shopping cart, inventory and new-arrival listings. Group project.",
+    desc: "A comics store and management system with user accounts, a credits wallet, a shopping cart, inventory and new-arrival listings. Group project where I was the main developer.",
     tags: ["Java", "SQL Server"], image: "comicborne.png", github: "", live: ""
   },
   {
     title: "Panzer Store System", category: "Software", year: "", featured: true,
-    desc: "An inventory and sales system for a tank model store, with secure login and account creation. Group project.",
+    desc: "An inventory and sales system for a tank model store, with secure login and account creation. Group project where I was the main developer.",
     tags: ["C#", "SQL Server"], image: "panzer-store-system.png", github: "", live: ""
   },
   {
     title: "Ashen Cipher", category: "Software", year: "",
-    desc: "A login system built for Information Security and Assurance 1 that stores credentials using a custom-made cipher for encryption and decryption. Group project.",
+    desc: "A login system built for Information Security and Assurance 1 that stores credentials using a custom-made cipher for encryption and decryption. Group project where I was the main developer.",
     tags: ["Python", "Tkinter", "SQL Server", "Cryptography"], image: "ashen-cipher.png", github: "", live: ""
   },
   {
     title: "Toy Military Aircraft Store System", category: "Software", year: "",
-    desc: "An inventory and sales management system for a toy aircraft store, with browsing, a cart, order tracking and user profiles. Group project.",
+    desc: "An inventory and sales management system for a toy aircraft store, with browsing, a cart, order tracking and user profiles. Group project where I was the main developer.",
     tags: ["C#", "MySQL"], image: "toy-military-aircraft-store.png", github: "", live: ""
   },
   {
     title: "Sebastinong Grade Program", category: "Software", year: "",
-    desc: "A college grades management system with separate admin and student access. Group project.",
+    desc: "A college grades management system with separate admin and student access. Group project where I was the main developer.",
     tags: ["Java", "MySQL"], image: "sebastinong-grade-program.png", github: "", live: ""
   },
   {
     title: "CPU Scheduling Simulator", category: "Software", year: "",
-    desc: "A console program for Platform Technologies that simulates CPU scheduling algorithms: SJF, LJF, FCFS, Priority, SRTF and LRTF. Group project.",
+    desc: "A console program for Platform Technologies that simulates CPU scheduling algorithms: SJF, LJF, FCFS, Priority, SRTF and LRTF. Group project where I was the main developer.",
     tags: ["C", "Algorithms", "Operating systems"], image: "cpu-scheduling-simulator.png", github: "", live: ""
   },
   {
