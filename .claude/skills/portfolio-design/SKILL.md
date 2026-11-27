@@ -71,7 +71,9 @@ Rules:
 
 ## Content
 
-- Luis is an aspiring software engineer with an IT background. Lead with software engineering, and present IT experience as support for it.
+- Luis is an aspiring software engineer and BS Information Technology student. Lead with software engineering, and present IT coursework and certifications as support for it.
+- Only state what is true. He has no formal work experience yet, so never invent jobs, skills, numbers or claims like "supported real users". Projects are mostly group school projects; say so. When a fact is unknown (like a project year), leave it blank instead of guessing.
+- Never put his phone number or home address on the site.
 - Never mention AI, Claude or AI tools anywhere on the website: not in copy, skills, projects or the resume. Claude skills belong only in this `.claude` folder. The only exception is a real certificate's title, which is shown exactly as printed.
 - Certificates: originals live in `assets/images/certificates`, previews in `previews/<same name>.thumb.jpg` (640px) and `.full.jpg` (1400px). Cards show the preview, the viewer shows the full preview, and "View PDF" opens the original. PDF previews are made by rendering page 1 with pdf.js in headless Edge.
 

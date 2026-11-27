@@ -1,13 +1,12 @@
-DROP YOUR PHOTO HERE
+YOUR PHOTO
 
-1. Save your photo in this folder as: photo.jpg
-2. That's it. It shows on the About page automatically.
+The site uses luisformal.jpg (a smaller copy of luisformal.png) on the home and About pages.
 
-Using a different name or format (like me.png)?
-Change "photo" in js/data.js to match the file name.
+To change it:
+1. Save the new photo in this folder.
+2. In js/data.js, set photo to its file name, for example: photo: "new-photo.jpg"
 
 Tips
-- Portrait shape works best (4:5, for example 800 x 1000 pixels)
-- A clear, professional headshot with a plain background
-- Keep it under 500 KB so the page loads fast
+- A square or portrait photo works best (around 900 pixels wide)
+- Keep it under 300 KB so the page loads fast
 - If the photo is missing, your initials show instead

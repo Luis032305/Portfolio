@@ -3,51 +3,40 @@
 // Your basic info
 const profile = {
   name: "Luis Madlangbayan",
+  fullName: "Luis Adrian C. Madlangbayan",
   initials: "LM",
   title: "Aspiring Software Engineer",
-  email: "your.email@example.com",
-  phone: "",
-  location: "Philippines",
+  email: "luismadlangbayan23@gmail.com",
+  phone: "", // shown on the resume only if you fill it in
+  location: "Cavite, Philippines",
   timezone: "Asia/Manila",
   github: "https://github.com/Luis032305",
-  linkedin: "https://www.linkedin.com/",
+  linkedin: "https://www.linkedin.com/in/luis-adrian-madlangbayan-7ab5a42b2/",
   available: true,
-  responseTime: "within 24 hours",
   photo: "luisformal.jpg", // your photo's file name inside assets/images/profile
-  summary: "Aspiring software engineer with a background in Information Technology. I build web applications and software tools, troubleshoot hardware and networks, and enjoy turning real problems into clean, working code."
+  summary: "Aspiring software engineer studying BS Information Technology at San Sebastian College Recoletos de Cavite. I build desktop and web systems in Java, C#, Python and C, and I've completed Cisco and Saylor Academy courses in networking, operating systems, data structures and software engineering."
 };
 
 // Skill groups shown on the Home, About and Resume pages (icon: code, globe, server or tools)
 const skillGroups = [
-  { name: "Software Development", icon: "code", featured: true, items: ["Java", "Python", "C#", "Object-oriented programming", "Data structures"] },
-  { name: "Web Development", icon: "globe", items: ["HTML & CSS", "JavaScript", "PHP & MySQL", "React", "Responsive design"] },
-  { name: "IT & Systems", icon: "server", items: ["Hardware troubleshooting", "Windows & Linux", "Networking (TCP/IP)", "Help desk support", "Cybersecurity basics"] },
-  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "VS Code", "SQL databases", "Communication", "Teamwork"] }
+  { name: "Programming", icon: "code", featured: true, items: ["Java", "C#", "Python", "C", "C++", "Object-oriented programming", "Data structures"] },
+  { name: "Web & Databases", icon: "globe", items: ["HTML & CSS", "JavaScript", "SQL Server (SSMS)", "MySQL", "Responsive design"] },
+  { name: "IT & Systems", icon: "server", items: ["Networking basics (CCNA ITN)", "Windows & Linux", "Operating systems", "Cybersecurity basics", "Linux command line"] },
+  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "VS Code", "MS Office (Excel, Word, PowerPoint)", "Leadership & team coordination", "Presentations & public speaking"] }
 ];
 
-// Work and education (type is "work" or "education")
+// Work and education (type is "work" or "education"); the Work section only shows once you add a "work" entry
 const experience = [
   {
-    type: "work", date: "2025 – Present", title: "IT Intern / Junior IT Role", org: "Company Name", place: "City",
+    type: "education", date: "2022 – Present", title: "BS Information Technology", org: "San Sebastian College Recoletos de Cavite", place: "Cavite City",
     points: [
-      "Provided first-line technical support for staff hardware, software and network issues.",
-      "Set up and maintained workstations, printers and network equipment.",
-      "Wrote clear documentation for recurring fixes to speed up future support."
+      "Coursework in programming, data structures, databases, networking, operating systems and information security.",
+      "Built group systems for school and small-business scenarios in Java, C#, Python and C."
     ]
   },
   {
-    type: "work", date: "2024", title: "Freelance Web Developer", org: "Self-employed", place: "Remote",
-    points: [
-      "Built responsive websites for small clients using HTML, CSS and JavaScript.",
-      "Worked directly with clients to gather requirements and deliver on time."
-    ]
-  },
-  {
-    type: "education", date: "2022 – 2026", title: "BS Information Technology", org: "San Sebastian College Recoletos de Cavite", place: "Cavite City",
-    points: [
-      "Coursework: programming, data structures, databases, networking, systems analysis and design.",
-      "Capstone: add your capstone project here."
-    ]
+    type: "education", date: "2016 – 2022", title: "TVL – Information and Communications Technology", org: "Rosario Institute", place: "Rosario, Cavite",
+    points: ["Graduated with honors."]
   }
 ];
 
@@ -91,32 +80,47 @@ const certifications = [
   {title: "Server Virtualization and Disaster Recovery", issuer: "San Sebastian College Recoletos de Cavite, IT Days 2024", group: "Seminars", date: "Apr 2024", status: "Attended", credentialId: "", file: "Seminar 2024 - Server Virtualization and Disaster Recovery Certificate.pdf", skills: []}
 ];
 
-// Projects (category: Software, Web or IT; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
+// Projects (category: Software or Web; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
 const projects = [
   {
     title: "Personal Portfolio", category: "Web", year: "2026", featured: true,
-    desc: "This website. A multi-page portfolio with light and dark modes and a mobile layout, built with plain HTML, CSS and JavaScript and deployed with Docker.",
+    desc: "This website. A multi-page portfolio with light and dark modes, a mobile layout and a certificate gallery, built with plain HTML, CSS and JavaScript and deployed with Docker.",
     tags: ["HTML", "CSS", "JavaScript", "Docker"], image: "portfolio.jpg",
     github: "https://github.com/Luis032305/Portfolio", live: ""
   },
   {
-    title: "Inventory Management System", category: "Web", year: "2025", featured: true,
-    desc: "Sample project: replace with your own. A web app that tracks stock, suppliers and sales with role-based logins.",
-    tags: ["PHP", "MySQL", "Bootstrap"], image: "", github: "", live: ""
+    title: "Comicborne", category: "Software", year: "", featured: true,
+    desc: "A comics store and management system with user accounts, a credits wallet, a shopping cart, inventory and new-arrival listings. Group project.",
+    tags: ["Java", "SQL Server"], image: "comicborne.png", github: "", live: ""
   },
   {
-    title: "Student Grade Tracker", category: "Software", year: "2025", featured: true,
-    desc: "Sample project: replace with your own. A desktop program that stores student records, calculates grades and exports reports.",
-    tags: ["Java", "OOP", "File handling"], image: "", github: "", live: ""
+    title: "Panzer Store System", category: "Software", year: "", featured: true,
+    desc: "An inventory and sales system for a tank model store, with secure login and account creation. Group project.",
+    tags: ["C#", "SQL Server"], image: "panzer-store-system.png", github: "", live: ""
   },
   {
-    title: "Office Network Setup", category: "IT", year: "2024",
-    desc: "Sample project: replace with your own. Planned and configured a small office LAN with VLANs, DHCP and a shared printer.",
-    tags: ["Cisco Packet Tracer", "Networking"], image: "", github: "", live: ""
+    title: "Ashen Cipher", category: "Software", year: "",
+    desc: "A login system built for Information Security and Assurance 1 that stores credentials using a custom-made cipher for encryption and decryption. Group project.",
+    tags: ["Python", "Tkinter", "SQL Server", "Cryptography"], image: "ashen-cipher.png", github: "", live: ""
   },
   {
-    title: "System Maintenance Scripts", category: "IT", year: "2024",
-    desc: "Sample project: replace with your own. Scripts that automate backups, disk cleanup and update checks on Windows PCs.",
-    tags: ["PowerShell", "Automation"], image: "", github: "", live: ""
+    title: "Toy Military Aircraft Store System", category: "Software", year: "",
+    desc: "An inventory and sales management system for a toy aircraft store, with browsing, a cart, order tracking and user profiles. Group project.",
+    tags: ["C#", "MySQL"], image: "toy-military-aircraft-store.png", github: "", live: ""
+  },
+  {
+    title: "Sebastinong Grade Program", category: "Software", year: "",
+    desc: "A college grades management system with separate admin and student access. Group project.",
+    tags: ["Java", "MySQL"], image: "sebastinong-grade-program.png", github: "", live: ""
+  },
+  {
+    title: "CPU Scheduling Simulator", category: "Software", year: "",
+    desc: "A console program for Platform Technologies that simulates CPU scheduling algorithms: SJF, LJF, FCFS, Priority, SRTF and LRTF. Group project.",
+    tags: ["C", "Algorithms", "Operating systems"], image: "cpu-scheduling-simulator.png", github: "", live: ""
+  },
+  {
+    title: "Academic Grades Project", category: "Software", year: "",
+    desc: "A console grades management system for Grade 12 that adds, updates, searches and deletes student records and prints report cards.",
+    tags: ["Java"], image: "academic-grades-project.png", github: "", live: ""
   }
 ];

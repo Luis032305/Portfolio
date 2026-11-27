@@ -22,7 +22,6 @@
   --on-accent: #0f2a30;
   --primary: #2b6777;
   --on-primary: #ffffff;
-  --dot: rgba(43, 103, 119, .13);
   --scrim: rgba(12, 30, 35, .5);
   --shadow: 0 1px 2px rgba(21, 51, 59, .05), 0 12px 32px -14px rgba(21, 51, 59, .22);
   --texture: url("../assets/images/texture-light.png");
@@ -40,8 +39,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0d1c20; --surface: #132a30; --band: #17424c; --band-ink: #f2f7f8; --band-muted: rgba(242, 247, 248, .75); --band-line: rgba(242, 247, 248, .16);
     --soft: #10292f; --chip: #1b3a42; --ink: #e8f0f3; --ink-2: #c4d4db; --muted: #92aab2; --line: #24434b;
-    --accent: #52ab98; --accent-text: #6cc5b1; --on-accent: #0b2227; --primary: #52ab98; --on-primary: #0b2227;
-    --dot: rgba(200, 216, 228, .06); --scrim: rgba(4, 12, 15, .62); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -14px rgba(0, 0, 0, .7);
+    --accent: #52ab98; --accent-text: #6cc5b1; --on-accent: #0b2227; --primary: #52ab98; --on-primary: #0b2227; --scrim: rgba(4, 12, 15, .62); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -14px rgba(0, 0, 0, .7);
     --texture: url("../assets/images/texture-dark.png");
     color-scheme: dark;
   }
@@ -51,8 +49,7 @@
 :root[data-theme="dark"] {
   --bg: #0d1c20; --surface: #132a30; --band: #17424c; --band-ink: #f2f7f8; --band-muted: rgba(242, 247, 248, .75); --band-line: rgba(242, 247, 248, .16);
   --soft: #10292f; --chip: #1b3a42; --ink: #e8f0f3; --ink-2: #c4d4db; --muted: #92aab2; --line: #24434b;
-  --accent: #52ab98; --accent-text: #6cc5b1; --on-accent: #0b2227; --primary: #52ab98; --on-primary: #0b2227;
-  --dot: rgba(200, 216, 228, .06); --scrim: rgba(4, 12, 15, .62); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -14px rgba(0, 0, 0, .7);
+  --accent: #52ab98; --accent-text: #6cc5b1; --on-accent: #0b2227; --primary: #52ab98; --on-primary: #0b2227; --scrim: rgba(4, 12, 15, .62); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -14px rgba(0, 0, 0, .7);
   --texture: url("../assets/images/texture-dark.png");
   color-scheme: dark;
 }
@@ -226,7 +223,7 @@ body::before {
 .bento > .pcard:first-child .pcard-media { flex: 1; aspect-ratio: auto; min-height: 260px; }
 .bento > .pcard:first-child h3 { font-size: 1.6rem; }
 .bento > .pcard:first-child .pcard-body { flex: none; }
-.bento > .pcard:first-child .pcard-media img { object-position: left top; }
+.bento > .pcard:first-child .pcard-media img { object-position: center top; }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px; }
 .pcard {
   display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -317,6 +314,8 @@ body::before {
 .tl-item li { position: relative; padding-left: 22px; color: var(--ink-2); }
 .tl-item li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--sea); transform: rotate(45deg); }
 .xp-section + .xp-section { margin-top: 72px; }
+.xp-section[hidden] + .xp-section { margin-top: 0; }
+.tl-link { margin-top: 12px; font-size: .92rem; }
 .callout { margin-top: 72px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 28px 32px; border-radius: 22px; background: var(--band); color: var(--band-ink); }
 .callout h2 { font-size: 1.5rem; }
 .callout p { color: var(--band-muted); }
@@ -522,5 +521,15 @@ body::before {
   body::before, .site-header, .site-footer, .page-head, .viewer { display: none !important; }
   .band { padding: 0; }
   .js .reveal { transform: none; opacity: 1; }
-  .paper { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .paper { border: 0; box-shadow: none; padding: 0; max-width: none; font-size: 9.5pt; line-height: 1.42; }
+  .paper header { flex-wrap: nowrap; align-items: flex-end; padding-bottom: 12px; }
+  .paper h1 { font-size: 21pt; }
+  .paper .r-contact { text-align: right; font-size: 8.5pt; line-height: 1.55; }
+  .paper section { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; padding: 10px 0; }
+  .paper h2 { font-size: 7.5pt; }
+  .paper .r-item { break-inside: avoid; }
+  .paper .r-item + .r-item { margin-top: 7px; }
+  .paper .r-head span { font-size: 8pt; }
+  .paper ul { margin-top: 3px; }
+  .paper .r-skills { grid-template-columns: 1fr 1fr; gap: 6px 20px; }
 }

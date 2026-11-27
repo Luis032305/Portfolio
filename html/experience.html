@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Experience · Luis Madlangbayan</title>
-  <meta name="description" content="Work experience and education of Luis Madlangbayan.">
+  <meta name="description" content="Education and hands-on projects of Luis Madlangbayan, aspiring software engineer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Experience · Luis Madlangbayan">
+  <meta property="og:description" content="Education and hands-on projects of Luis Madlangbayan, aspiring software engineer.">
   <meta name="theme-color" content="#2b6777">
   <!-- Use the saved theme, or follow the device setting -->
   <script>(function () { var t; try { t = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.classList.add("js"); })();</script>
@@ -23,14 +26,14 @@
       <div class="wrap">
         <p class="crumbs"><a href="../index.html">Home</a><span>/</span><span>Experience</span></p>
         <h1>Experience</h1>
-        <p>Where I've worked and what I've studied, most recent first.</p>
+        <p>My education and the systems I've built so far, most recent first.</p>
       </div>
     </section>
 
     <section class="band">
       <div class="wrap">
-        <!-- Work history -->
-        <div class="xp-section">
+        <!-- Work history (shows once a work entry is added in js/data.js) -->
+        <div class="xp-section" id="workSection" hidden>
           <div class="section-head reveal"><div><p class="eyebrow">Work</p><h2>Where I've worked</h2></div></div>
           <div class="timeline" id="workList"></div>
         </div>
@@ -39,6 +42,12 @@
         <div class="xp-section">
           <div class="section-head reveal"><div><p class="eyebrow">Education</p><h2>What I've studied</h2></div></div>
           <div class="timeline" id="eduList"></div>
+        </div>
+
+        <!-- Hands-on projects -->
+        <div class="xp-section">
+          <div class="section-head reveal"><div><p class="eyebrow">Hands-on experience</p><h2>Systems I've built</h2><p>Most of these were built with classmates as group projects for my IT courses.</p></div></div>
+          <div class="timeline" id="projectList"></div>
         </div>
 
         <!-- Link to certifications -->

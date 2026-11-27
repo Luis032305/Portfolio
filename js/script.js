@@ -93,7 +93,7 @@ function renderChrome() {
           <div>
             <p class="eyebrow">Contact</p>
             <h2>Have a role in mind?<br>Let's talk.</h2>
-            <p>I'm open to full-time roles, internships and freelance work. I usually reply ${profile.responseTime}.</p>
+            <p>I'm open to software engineering roles, internships and freelance work. Send me a message and I'll get back to you.</p>
           </div>
           <div class="mail-card">
             <span class="mono" style="color:var(--mist)">Email</span>
@@ -144,10 +144,13 @@ function setupCopy() {
 function setupTheme() {
   const html = document.documentElement;
   const btn = document.getElementById("themeBtn");
+  const label = () => btn.setAttribute("aria-label", html.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
   const apply = theme => {
     html.dataset.theme = theme;
     try { localStorage.setItem("theme", theme); } catch (e) {}
+    label();
   };
+  label();
   btn.addEventListener("click", () => {
     const next = html.dataset.theme === "dark" ? "light" : "dark";
     if (document.startViewTransition && !reduceMotion) document.startViewTransition(() => apply(next));
@@ -173,7 +176,7 @@ function renderCredStrip() {
 
 // Project card
 function projectCard(p, i) {
-  const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" onerror="this.remove()">` : "";
+  const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(p.title)} screenshot full size" onerror="this.remove()">` : "";
   const text = attr([p.title, p.desc, p.category, ...p.tags].join(" ").toLowerCase());
   return `
     <article class="pcard reveal" id="project-${i + 1}" data-cat="${attr(p.category)}" data-text="${text}">
@@ -204,7 +207,7 @@ function certCard(c) {
     <article class="ccard reveal" data-group="${attr(c.group)}">
       <div class="ccard-media">
         <span class="seal">${icon("award")}</span>
-        <img src="${certPreview(c, "thumb")}" data-full="${certPreview(c, "full")}" data-file="${original}" alt="${attr(c.title)} certificate" loading="lazy" onerror="${fallback}">
+        <img src="${certPreview(c, "thumb")}" data-full="${certPreview(c, "full")}" data-file="${original}" alt="${attr(c.title)} certificate" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(c.title)} certificate full size" onerror="${fallback}">
       </div>
       <div class="ccard-body">
         <div class="pcard-meta"><span class="pill ${c.status === "Attended" ? "pending" : ""}">${c.status}</span><span class="mono muted">${c.date}</span></div>
@@ -287,18 +290,27 @@ function renderCertsPage() {
   });
 }
 
-// Experience page timelines
+// Experience page: work (only once there is some), education and hands-on projects
 function renderExperience() {
-  const work = document.getElementById("workList");
-  if (!work) return;
+  const edu = document.getElementById("eduList");
+  if (!edu) return;
   const item = e => `
     <div class="tl-item reveal">
       <div class="tl-head"><h3>${e.title}</h3><span class="pill">${e.date}</span></div>
       <p class="tl-org">${e.org}${e.place ? " · " + e.place : ""}</p>
       ${e.points.length ? `<ul>${e.points.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
     </div>`;
-  work.innerHTML = experience.filter(e => e.type === "work").map(item).join("");
-  document.getElementById("eduList").innerHTML = experience.filter(e => e.type === "education").map(item).join("");
+  const work = experience.filter(e => e.type === "work");
+  document.getElementById("workSection").hidden = work.length === 0;
+  document.getElementById("workList").innerHTML = work.map(item).join("");
+  edu.innerHTML = experience.filter(e => e.type === "education").map(item).join("");
+  document.getElementById("projectList").innerHTML = projects.map((p, i) => `
+    <div class="tl-item reveal">
+      <div class="tl-head"><h3>${p.title}</h3><span class="pill">${p.category}</span></div>
+      <p class="tl-org">${p.tags.join(" · ")}</p>
+      <ul><li>${p.desc}</li></ul>
+      <a class="link-arrow tl-link" href="projects.html#project-${i + 1}">See project ${icon("arrow")}</a>
+    </div>`).join("");
 }
 
 // Resume built from the same data
@@ -313,14 +325,14 @@ function renderResume() {
     </div>`;
   paper.innerHTML = `
     <header>
-      <div><h1>${profile.name}</h1><p class="r-title">${profile.title}</p></div>
-      <div class="r-contact">${profile.email}<br>${profile.phone ? profile.phone + "<br>" : ""}${profile.location}<br>${profile.github.replace("https://", "")}</div>
+      <div><h1>${profile.fullName || profile.name}</h1><p class="r-title">${profile.title}</p></div>
+      <div class="r-contact">${profile.email}<br>${profile.phone ? profile.phone + "<br>" : ""}${profile.location}<br>${profile.github.replace("https://", "")}<br>${profile.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</div>
     </header>
     <section><h2>Profile</h2><p>${profile.summary}</p></section>
-    <section><h2>Experience</h2><div>${experience.filter(e => e.type === "work").map(entry).join("")}</div></section>
+    ${experience.some(e => e.type === "work") ? `<section><h2>Experience</h2><div>${experience.filter(e => e.type === "work").map(entry).join("")}</div></section>` : ""}
     <section><h2>Education</h2><div>${experience.filter(e => e.type === "education").map(entry).join("")}</div></section>
+    <section><h2>Projects</h2><div>${projects.map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${p.tags.join(" · ")}</span></div><p>${p.desc}</p></div>`).join("")}</div></section>
     <section><h2>Skills</h2><div class="r-skills">${skillGroups.map(g => `<div><strong>${g.name}</strong><p>${g.items.join(", ")}</p></div>`).join("")}</div></section>
-    <section><h2>Projects</h2><div>${projects.filter(p => p.featured).map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${p.tags.join(" · ")}</span></div><p>${p.desc}</p></div>`).join("")}</div></section>
     <section><h2>Certifications</h2><div>
       ${["Cisco", "Saylor Academy"].map(g => `<div class="r-item"><strong>${g === "Cisco" ? "Cisco Networking Academy" : g}</strong><p>${certifications.filter(c => c.group === g).map(c => `${c.title} (${c.date})`).join("; ")}</p></div>`).join("")}
       <div class="r-item"><strong>Seminars</strong><p>Attended ${certifications.filter(c => c.group === "Seminars").length} IT seminars at San Sebastian College Recoletos de Cavite (2024–2025), including DevOps, Data Architecture, Server Virtualization and Disaster Recovery, and Python Game Development using PyGame.</p></div>
@@ -445,6 +457,8 @@ function setupViewer() {
     document.body.style.overflow = "";
     out?.cancel();
     busy = false;
+    // Put keyboard focus back on the picture that is now showing in the viewer
+    el?.focus({ preventScroll: true });
   };
 
   // Slide to the next or previous picture
@@ -476,10 +490,23 @@ function setupViewer() {
   });
 
   addEventListener("keydown", e => {
-    if (!v.classList.contains("open")) return;
+    // Enter or Space on a focused card picture opens it
+    if (!v.classList.contains("open")) {
+      const shot = e.target.closest?.(".pcard-media img, .ccard-media img");
+      if (shot && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(shot); }
+      return;
+    }
     if (e.key === "Escape") close();
     else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    else if (e.key === "Tab") {
+      // Keep Tab inside the viewer while it is open
+      const stops = [...v.querySelectorAll("button, a[href]")].filter(el => !el.hidden && el.offsetParent !== null);
+      const first = stops[0], last = stops[stops.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!v.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
   });
 
   // Swipe left or right on phones

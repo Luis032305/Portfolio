@@ -1,40 +1,40 @@
 # Portfolio
 
-My personal IT portfolio website, built with HTML, CSS and JavaScript and served with nginx in Docker. It has light and dark modes and works on phones.
+Personal portfolio of Luis Adrian C. Madlangbayan, aspiring software engineer. Built with plain HTML, CSS and JavaScript, served by nginx in Docker. It has light and dark modes and works on phones.
 
 ## Folder structure
 
 ```
-index.html                     Home page (stays in the main folder so servers find it)
-html/                          About, Experience, Projects, Certifications, Resume
-css/style.css                  All styles (colour tokens at the top)
-js/data.js                     My content: profile, skills, experience, certifications, projects
-js/script.js                   Header, footer, cards, theme switch and page logic
-assets/                        Favicon and resume.pdf
-assets/images/profile/         Drop your photo here (photo.jpg)
-assets/images/projects/        Drop project screenshots here
-assets/images/certificates/    Drop certificate images here
-docker/                        nginx server settings
-Dockerfile                     Builds the site into a Docker image
-.claude/skills/                Design rules Claude follows when editing this site
+index.html                       Home page (stays in the main folder so servers find it)
+html/                            About, Experience, Projects, Certifications, Resume
+css/style.css                    All styles (colour tokens at the top)
+js/data.js                       All content: profile, skills, education, certifications, projects
+js/script.js                     Header, footer, cards, picture viewer, theme switch
+assets/resume.pdf                Downloadable resume (made from the Resume page)
+assets/images/profile/           Your photo
+assets/images/projects/          Project screenshots
+assets/images/certificates/      Certificates (PDF or JPG) and their previews in previews/
+assets/images/texture-*.png      Background line pattern (light and dark)
+docker/                          nginx server settings
+Dockerfile                       Builds the site into a Docker image
+.claude/skills/                  Design rules Claude follows when editing this site
 ```
 
 ## Editing
 
-- **Content:** edit `js/data.js`. Every page and the resume update automatically.
-- **Photo:** save it as `assets/images/profile/photo.jpg`
-- **Project screenshots:** save them in `assets/images/projects/` and set `image: "file-name.png"` for that project in `js/data.js`
-- **Certificates:** save them in `assets/images/certificates/` and set `image`, `credentialId` and `url` for that certification in `js/data.js`
-- **Resume PDF:** add it as `assets/resume.pdf`
-- **Colours:** the tokens at the top of `css/style.css` (palette: #2b6777, #c8d8e4, #ffffff, #f2f2f2, #52ab98)
+- **Everything you'd normally change is in `js/data.js`.** Every page and the resume update from it.
+- **Work experience:** add an entry with `type: "work"` to `experience` in `js/data.js`. The Work section appears on its own once there is one.
+- **Projects:** save the screenshot in `assets/images/projects/` and set `image` to its file name.
+- **Certificates:** see `assets/images/certificates/README.txt`.
+- **Resume PDF:** after changing your details, open the Resume page, choose **Print or save as PDF**, and save it over `assets/resume.pdf`.
 
-## Deploying on Render (Docker)
+## Deploying on Render
 
-1. On Render, click **New → Web Service** and connect this GitHub repo.
-2. Render detects the `Dockerfile` automatically. Pick the **Free** instance type.
-3. Click **Deploy**. The site listens on port 10000, which Render uses by default.
+Render's free **Static Site** is the best fit (it never sleeps): New → Static Site, pick this repo, leave the build command empty, publish directory `.`.
 
-## Running with Docker locally
+Or with Docker: New → Web Service, pick this repo, choose the Free instance. The site listens on port 10000. Free web services sleep after 15 minutes without visitors, so the first visit after that takes about a minute.
+
+## Running locally
 
 ```
 docker build -t portfolio .
