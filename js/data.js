@@ -3,9 +3,8 @@
 // Your basic info
 const profile = {
   name: "Luis Madlangbayan",
-  firstName: "Luis",
   initials: "LM",
-  title: "IT Professional & Web Developer",
+  title: "Aspiring Software Engineer",
   email: "your.email@example.com",
   phone: "",
   location: "Philippines",
@@ -15,15 +14,15 @@ const profile = {
   available: true,
   responseTime: "within 24 hours",
   photo: "photo.jpg", // your photo's file name inside assets/images/profile
-  summary: "IT professional with hands-on experience in technical support, networking and web development. I build reliable systems and clean web apps, and I use AI tools like Claude to work faster while keeping quality high."
+  summary: "Aspiring software engineer with a background in Information Technology. I build web applications and software tools, troubleshoot hardware and networks, and enjoy turning real problems into clean, working code."
 };
 
-// Skill groups shown on the Home, About and Resume pages (icon: server, code, spark or tools)
+// Skill groups shown on the Home, About and Resume pages (icon: code, globe, server or tools)
 const skillGroups = [
-  { name: "IT & Systems", icon: "server", items: ["Hardware troubleshooting", "Windows & Linux admin", "Networking (TCP/IP, VLANs)", "Help desk & ticketing", "Cybersecurity basics"] },
-  { name: "Web Development", icon: "code", items: ["HTML & CSS", "JavaScript", "PHP & MySQL", "React", "Responsive design"] },
-  { name: "AI & Claude", icon: "spark", featured: true, items: ["Claude Code", "Prompt engineering", "AI-assisted debugging", "Claude API", "Docs written with AI"] },
-  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "Python & PowerShell", "Documentation", "Communication", "Teamwork"] }
+  { name: "Software Development", icon: "code", featured: true, items: ["Java", "Python", "C#", "Object-oriented programming", "Data structures"] },
+  { name: "Web Development", icon: "globe", items: ["HTML & CSS", "JavaScript", "PHP & MySQL", "React", "Responsive design"] },
+  { name: "IT & Systems", icon: "server", items: ["Hardware troubleshooting", "Windows & Linux", "Networking (TCP/IP)", "Help desk support", "Cybersecurity basics"] },
+  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "VS Code", "SQL databases", "Communication", "Teamwork"] }
 ];
 
 // Work and education (type is "work" or "education")
@@ -40,13 +39,13 @@ const experience = [
     type: "work", date: "2024", title: "Freelance Web Developer", org: "Self-employed", place: "Remote",
     points: [
       "Built responsive websites for small clients using HTML, CSS and JavaScript.",
-      "Used Claude to review code, debug faster and draft documentation."
+      "Worked directly with clients to gather requirements and deliver on time."
     ]
   },
   {
     type: "education", date: "2022 – 2026", title: "BS Information Technology", org: "Your University", place: "City",
     points: [
-      "Coursework: programming, networking, databases, systems analysis and design.",
+      "Coursework: programming, data structures, databases, networking, systems analysis and design.",
       "Capstone: add your capstone project here."
     ]
   }
@@ -60,9 +59,9 @@ const certifications = [
     skills: ["Networking", "Troubleshooting"]
   },
   {
-    title: "AI Fluency / Claude Course", issuer: "Anthropic Academy", date: "2025", status: "Earned",
+    title: "Programming Certification", issuer: "Issuer", date: "2025", status: "Earned",
     credentialId: "", url: "", image: "",
-    skills: ["Claude", "Prompt engineering"]
+    skills: ["Python", "Problem solving"]
   },
   {
     title: "Next Certification", issuer: "Issuer", date: "Expected 2026", status: "In progress",
@@ -71,11 +70,11 @@ const certifications = [
   }
 ];
 
-// Projects (featured ones show on the home page, image is the screenshot's file name inside assets/images/projects)
+// Projects (category: Software, Web or IT; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
 const projects = [
   {
     title: "Personal Portfolio", category: "Web", year: "2026", featured: true,
-    desc: "This website. A multi-page portfolio with light and dark modes, built with plain HTML, CSS and JavaScript, with Claude as an AI pair programmer.",
+    desc: "This website. A multi-page portfolio with light and dark modes and a mobile layout, built with plain HTML, CSS and JavaScript and deployed with Docker.",
     tags: ["HTML", "CSS", "JavaScript", "Docker"], image: "portfolio.jpg",
     github: "https://github.com/Luis032305/Portfolio", live: ""
   },
@@ -85,9 +84,9 @@ const projects = [
     tags: ["PHP", "MySQL", "Bootstrap"], image: "", github: "", live: ""
   },
   {
-    title: "AI Helpdesk Assistant", category: "AI", year: "2025", featured: true,
-    desc: "Sample project: replace with your own. A chatbot that answers common IT support questions using the Claude API.",
-    tags: ["Claude API", "Python", "Prompt Design"], image: "", github: "", live: ""
+    title: "Student Grade Tracker", category: "Software", year: "2025", featured: true,
+    desc: "Sample project: replace with your own. A desktop program that stores student records, calculates grades and exports reports.",
+    tags: ["Java", "OOP", "File handling"], image: "", github: "", live: ""
   },
   {
     title: "Office Network Setup", category: "IT", year: "2024",

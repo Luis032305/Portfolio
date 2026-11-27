@@ -21,17 +21,19 @@ The palette is fixed. Never add a new hue.
 
 | Token | Light | Role |
 |---|---|---|
-| `--teal` / `--band` | #2b6777 | Hero, page headers, footer, featured card |
-| `--soft` | #c8d8e4 | Alternate section band, image placeholders |
-| `--surface` | #ffffff | Cards, header, white section band |
-| `--bg` | #f2f2f2 | Page background |
+| `--teal` / `--band` | #2b6777 | Header, footer, featured skill card, callouts |
+| `--soft` | #c8d8e4 | Alternate section band |
+| `--surface` | #ffffff | Cards, page title sections, white section band |
+| `--bg` | #f2f2f2 | Page background, home hero |
 | `--sea` / `--accent` | #52ab98 | Buttons on teal, pills, highlights, status dots |
+
+The header and footer are teal. Everything between them is light (in dark mode, dark). The home hero and the page title sections are light with the faint network pattern (`.mesh`); never make them teal.
 
 Rules:
 - Use tokens only (`var(--ink)`, `var(--surface)` and so on). Never write a hex colour inside a component rule.
 - Every token is defined three times: bare `:root` (light), the `prefers-color-scheme: dark` block and `:root[data-theme="dark"]`. When you add a token, add it to all three.
 - Text on `--sea` buttons is dark (`#0f2a30`), never white, because white fails contrast.
-- On teal bands, highlight words with the sea underline (`.mark`), not sea-coloured text, which fails contrast.
+- Highlight a word with the sea underline (`.mark`), not sea-coloured text, which fails contrast.
 - No gradients for decoration. No glow, no blurred blobs, no glass effects.
 
 ## Type
@@ -43,7 +45,7 @@ Rules:
 
 ## Layout
 
-- Pages are stacks of full-width bands: `.band-teal`, `.band` (page grey), `.band-soft` (mist), `.band-surface` (white). Alternate them so neighbouring sections differ.
+- Pages are stacks of full-width bands: `.band` (page grey), `.band-soft` (mist), `.band-surface` (white). Alternate them so neighbouring sections differ. `.band-teal` is only for the footer.
 - Content sits in `.wrap` (max 1200px).
 - Cards are white with a 1px `--line` border and 18px radius. They lift 4px on hover. Use `.pcard` for projects and `.ccard` for certifications.
 - Use flex or grid with `gap` for spacing, not margins between siblings.
@@ -51,7 +53,7 @@ Rules:
 
 ## Motion
 
-- One signature moment per page at most: the sea underline drawing under "running" and the uptime bars on the home page.
+- One signature moment per page at most: the sea underline drawing under "reliable" and the uptime bars on the home page.
 - `.reveal` slides content up 18px as it scrolls in. Content stays readable before it moves (opacity never starts at 0).
 - Everything must respect `prefers-reduced-motion`.
 
@@ -61,6 +63,11 @@ Rules:
 - Under 920px the nav becomes a full-screen menu (`.menu-btn`). Under 600px every grid becomes one column.
 - Tap targets are at least 40px tall.
 - Give grid and flex children that hold text `min-width: 0`.
+
+## Content
+
+- Luis is an aspiring software engineer with an IT background. Lead with software engineering, and present IT experience as support for it.
+- Never mention AI, Claude or AI tools anywhere on the website: not in copy, skills, projects, certifications or the resume. Claude skills belong only in this `.claude` folder.
 
 ## Avoid
 

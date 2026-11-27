@@ -34,7 +34,7 @@ const pages = [
 const iconPaths = {
   server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
   code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
-  spark: '<path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -59,7 +59,7 @@ function icon(name, extra = "") {
 }
 
 // Pick an icon for each project category
-const categoryIcon = { Web: "code", IT: "server", AI: "spark" };
+const categoryIcon = { Software: "code", Web: "globe", IT: "server" };
 
 // Current time in your timezone, like 14:05
 const localTime = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
@@ -77,7 +77,7 @@ function renderChrome() {
         <nav class="nav" id="nav" aria-label="Main">${navLinks}<a class="nav-cta" href="#contact">Contact me</a></nav>
         <div class="header-tools">
           <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">${icon("moon", "moon")}${icon("sun", "sun")}</button>
-          <a class="btn btn-primary btn-small header-cta" href="#contact">Contact</a>
+          <a class="btn btn-accent btn-small header-cta" href="#contact">Contact</a>
           <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
         </div>
       </div>
