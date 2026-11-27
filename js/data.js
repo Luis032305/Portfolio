@@ -7,7 +7,7 @@ const profile = {
   initials: "LM",
   title: "Aspiring Software Engineer",
   email: "luismadlangbayan23@gmail.com",
-  phone: "", // shown on the resume only if you fill it in
+  phone: "(+63) 961 435 9960", // shown in the contact section and on the resume; leave "" to hide it
   location: "Cavite, Philippines",
   timezone: "Asia/Manila",
   github: "https://github.com/Luis032305",

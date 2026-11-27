@@ -47,6 +47,7 @@ const iconPaths = {
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   grad: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
   briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>'
 };
@@ -66,6 +67,9 @@ const categoryIcon = { Software: "code", Web: "globe", IT: "server" };
 
 // Current time in your timezone, like 14:05
 const localTime = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
+
+// Phone number in the format phones dial, like +639614359960
+const telLink = (profile.phone || "").replace(/[^\d+]/g, "");
 
 // Add the header and footer to every page
 function renderChrome() {
@@ -97,9 +101,12 @@ function renderChrome() {
           </div>
           <div class="mail-card">
             <span class="mono" style="color:var(--mist)">Email</span>
-            <div class="mail-row"><strong id="mailText">${profile.email}</strong><button class="copy-btn" id="copyBtn">Copy</button></div>
+            <div class="mail-row"><strong>${profile.email}</strong><button class="copy-btn" data-copy="${profile.email}" aria-label="Copy email address">Copy</button></div>
+            ${profile.phone ? `<span class="mono" style="color:var(--mist)">Phone</span>
+            <div class="mail-row"><strong>${profile.phone}</strong><button class="copy-btn" data-copy="${profile.phone}" aria-label="Copy phone number">Copy</button></div>` : ""}
             <div class="actions">
               <a class="btn btn-accent" href="mailto:${profile.email}">Send an email ${icon("arrow")}</a>
+              ${profile.phone ? `<a class="btn btn-ghost" href="tel:${telLink}">${icon("phone")} Call</a>` : ""}
               <a class="btn btn-ghost" href="${profile.linkedin}" target="_blank" rel="noopener">${icon("linkedin")} LinkedIn</a>
             </div>
           </div>
@@ -111,6 +118,7 @@ function renderChrome() {
             <li><a href="${profile.github}" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:${profile.email}">Email</a></li>
+            ${profile.phone ? `<li><a href="tel:${telLink}">${profile.phone}</a></li>` : ""}
           </ul></div>
           <div><h4>Status</h4><ul>
             <li>${profile.available ? "Open to work" : "Not looking right now"}</li>
@@ -131,13 +139,13 @@ function renderChrome() {
 
 // Copy your email address with one click
 function setupCopy() {
-  const btn = document.getElementById("copyBtn");
-  btn.addEventListener("click", () => {
+  document.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", () => {
     const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1800); };
-    const fallback = () => getSelection().selectAllChildren(document.getElementById("mailText"));
-    if (navigator.clipboard) navigator.clipboard.writeText(profile.email).then(done, fallback);
+    // If copying is blocked, select the text so it can be copied by hand
+    const fallback = () => getSelection().selectAllChildren(btn.previousElementSibling);
+    if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, fallback);
     else fallback();
-  });
+  }));
 }
 
 // Light and dark mode switch

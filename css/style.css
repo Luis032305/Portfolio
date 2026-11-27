@@ -415,8 +415,8 @@ body::before {
 .footer-cta h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.04; }
 .footer-cta p { color: var(--band-muted); margin-top: 16px; max-width: 30em; }
 .mail-card { background: rgba(255, 255, 255, .08); border: 1px solid var(--band-line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
-.mail-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.mail-row strong { font-family: var(--display); font-size: 1.15rem; font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+.mail-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+.mail-row strong { font-family: var(--display); font-size: clamp(1rem, 4.4vw, 1.15rem); font-weight: 500; overflow-wrap: break-word; max-width: 100%; }
 .copy-btn { flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: .85rem; font-weight: 600; transition: background-color .2s; }
 .copy-btn:hover { background: rgba(255, 255, 255, .24); }
 .footer-cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-block: 44px; }
