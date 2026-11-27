@@ -30,9 +30,15 @@ Dockerfile                       Builds the site into a Docker image
 
 ## Deploying on Render
 
-Render's free **Static Site** is the best fit (it never sleeps): New → Static Site, pick this repo, leave the build command empty, publish directory `.`.
+The site can run three ways on Render. All are free.
 
-Or with Docker: New → Web Service, pick this repo, choose the Free instance. The site listens on port 10000. Free web services sleep after 15 minutes without visitors, so the first visit after that takes about a minute.
+| Render service | Settings | Notes |
+|---|---|---|
+| Web Service, language **Node** | Build command `npm install`, start command `npm start` | Uses `index.js`, a small server with no packages |
+| Web Service, language **Docker** | Nothing to set; Render finds the `Dockerfile` | Uses nginx with the settings in `docker/` |
+| **Static Site** | Build command empty, publish directory `.` | Never sleeps, so the first visit is always fast |
+
+Free web services sleep after 15 minutes without visitors, so the first visit after that takes about a minute.
 
 ## Running locally
 

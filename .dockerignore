@@ -5,3 +5,6 @@ README.md
 Dockerfile
 .dockerignore
 .claude
+node_modules
+index.js
+package.json

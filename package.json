@@ -1,0 +1,14 @@
+{
+  "name": "luis-madlangbayan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio website of Luis Adrian C. Madlangbayan",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo \"Nothing to build\"",
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
