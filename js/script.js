@@ -146,14 +146,22 @@ function renderChrome() {
   document.getElementById("toTop").addEventListener("click", () => window.scrollTo({ top: 0 }));
 }
 
-// Build project cards into a container
+// Folders where photos are dropped
+const profileFolder = "assets/images/profile/";
+const projectFolder = "assets/images/projects/";
+
+// Turn a file name into a full image path (full paths and links are left as they are)
+const imagePath = (name, folder) => url(name.includes("/") ? name : folder + name);
+
+// Build project cards into a container (the icon shows if the screenshot is missing)
 function projectCard(p, i) {
-  const visual = p.image
-    ? `<img src="${url(p.image)}" alt="${p.title} screenshot" loading="lazy">`
-    : `<span class="glyph">${icon(categoryIcon[p.category] || "tools")}</span>`;
+  const glyph = `<span class="glyph">${icon(categoryIcon[p.category] || "tools")}</span>`;
+  const shot = p.image
+    ? `<img src="${imagePath(p.image, projectFolder)}" alt="${p.title} screenshot" loading="lazy" onerror="this.remove()">`
+    : "";
   return `
     <article class="project card reveal tilt" data-cat="${p.category}" data-text="${(p.title + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().replace(/"/g, "&quot;")}">
-      <div class="thumb" style="background:${gradients[i % gradients.length]}">${visual}<span class="cat">${p.category}</span></div>
+      <div class="thumb" style="background:${gradients[i % gradients.length]}">${glyph}${shot}<span class="cat">${p.category}</span></div>
       <div class="p-body">
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
@@ -295,6 +303,38 @@ function renderResume() {
   if (dl && location.protocol.startsWith("http")) fetch(dl.href, { method: "HEAD" }).then(r => { if (!r.ok) dl.remove(); }).catch(() => {});
 }
 
+// Put your profile photo on top of the initials (initials stay if the photo is missing)
+function renderAvatar() {
+  if (!profile.photo) return;
+  document.querySelectorAll(".avatar").forEach(box => {
+    box.insertAdjacentHTML("beforeend", `<img src="${imagePath(profile.photo, profileFolder)}" alt="${profile.name}" onerror="this.remove()">`);
+  });
+}
+
+// Open project screenshots full size when clicked
+function setupLightbox() {
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button class="lb-close" aria-label="Close">&times;</button>
+    </div>`);
+  const box = document.getElementById("lightbox");
+  const img = box.querySelector("img");
+  const caption = box.querySelector("figcaption");
+  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
+  document.addEventListener("click", e => {
+    const shot = e.target.closest(".thumb img");
+    if (shot) {
+      img.src = shot.src;
+      img.alt = shot.alt;
+      caption.textContent = shot.closest(".project").querySelector("h3").textContent;
+      box.classList.add("open");
+      document.body.style.overflow = "hidden";
+    } else if (box.classList.contains("open") && !e.target.closest("figure img")) close();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+}
+
 // Typing animation for the role text
 function typeRoles() {
   const el = document.getElementById("typed");
@@ -430,6 +470,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMarquee();
   renderExperience();
   renderResume();
+  renderAvatar();
+  setupLightbox();
   setupObserver();
   setupTilt();
   setupMagnetic();

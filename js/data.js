@@ -11,6 +11,7 @@ const profile = {
   github: "https://github.com/Luis032305",
   linkedin: "https://www.linkedin.com/",
   available: true,
+  photo: "photo.jpg", // your photo's file name inside assets/images/profile
   summary: "IT professional with hands-on experience in technical support, networking and web development. I build reliable systems and clean web apps, and I use AI tools like Claude to work faster while keeping quality high."
 };
 
@@ -68,12 +69,12 @@ const experience = [
   { type: "cert", date: "2025", title: "AI Fluency / Claude Course", org: "Anthropic Academy", points: [] }
 ];
 
-// Projects (featured ones show on the home page, image is optional, e.g. "assets/my-project.png")
+// Projects (featured ones show on the home page, image is the screenshot's file name inside assets/images/projects)
 const projects = [
   {
     title: "Personal Portfolio", category: "Web", featured: true,
     desc: "This website. A multi-page, animated portfolio built with plain HTML, CSS and JavaScript, with Claude as an AI pair programmer.",
-    tags: ["HTML", "CSS", "JavaScript"], image: "",
+    tags: ["HTML", "CSS", "JavaScript"], image: "portfolio.jpg",
     github: "https://github.com/Luis032305/Portfolio", live: ""
   },
   {

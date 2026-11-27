@@ -10,7 +10,9 @@ html/                 Other pages: about, experience, projects, resume
 css/style.css         All styles
 js/data.js            My content: profile, skills, experience, projects
 js/script.js          Header, footer, animations and page logic
-assets/               Favicon, resume.pdf, photo and project images
+assets/               Favicon and resume.pdf
+assets/images/profile/   Drop your photo here (photo.jpg)
+assets/images/projects/  Drop project screenshots here
 docker/               nginx server settings
 Dockerfile            Builds the site into a Docker image
 ```
@@ -21,8 +23,8 @@ Dockerfile            Builds the site into a Docker image
 - **Page text:** edit `index.html` or the files in `html/`
 - **Colors:** change the variables at the top of `css/style.css`
 - **Resume PDF:** add it as `assets/resume.pdf`
-- **Photo:** add `assets/photo.jpg` and follow the note in `html/about.html`
-- **Project images:** put them in `assets/` and set `image: "assets/name.png"` in `js/data.js`
+- **Photo:** save it as `assets/images/profile/photo.jpg`
+- **Project screenshots:** save them in `assets/images/projects/` and set `image: "file-name.png"` for that project in `js/data.js`
 
 ## Deploying on Render (Docker)
 
