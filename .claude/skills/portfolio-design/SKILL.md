@@ -59,6 +59,7 @@ Rules:
 
 - One signature moment per page at most: the sea underline drawing under "reliable" on the home page.
 - Picture viewer (`setupViewer()` in `script.js`, `.viewer` in CSS): blurred page behind, picture grows out of the clicked card, red round close button on the picture's top-right corner, name and "Open original" below, arrow buttons, a thumbnail strip, Left/Right/Escape keys and swipe on phones. Card pictures grow slightly with a teal ring and a "View" tag on hover. Keep all of this when changing cards.
+- Every button animates the content it reveals: filters and search (`swapCards()`: old cards fade out, matches cascade in), the mobile menu (links cascade in), the theme switch (circle spreads from the button), Copy buttons (pop and "Copied ✓"), `#contact` links and `#project-N` links (`spotlight()` ring on the target), and page title areas rise in on load. New buttons should follow the same pattern using `play()`.
 - `.reveal` slides content up 18px as it scrolls in. Content stays readable before it moves (opacity never starts at 0).
 - Everything must respect `prefers-reduced-motion`.
 

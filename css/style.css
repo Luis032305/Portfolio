@@ -512,6 +512,30 @@ body::before {
   .viewer-strip button { width: 54px; height: 42px; }
 }
 
+/* New pages: title area and hero rise in one line after another */
+@keyframes enter { from { opacity: 0; transform: translateY(16px); } }
+.js .page-head .wrap > *, .js .hero-grid > div > *, .js .hero-photo { animation: enter .75s var(--ease) both; }
+.js .page-head .wrap > :nth-child(2), .js .hero-grid > div > :nth-child(2) { animation-delay: .08s; }
+.js .page-head .wrap > :nth-child(3), .js .hero-grid > div > :nth-child(3) { animation-delay: .16s; }
+.js .page-head .wrap > :nth-child(4), .js .hero-grid > div > :nth-child(4) { animation-delay: .24s; }
+.js .hero-grid > div > :nth-child(5) { animation-delay: .32s; }
+.js .hero-photo { animation-delay: .2s; }
+
+/* Mobile menu links cascade in when the menu opens */
+@keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } }
+@media (max-width: 920px) {
+  .nav.open a { animation: menuIn .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms + 60ms); }
+}
+
+/* Theme switch: let the script draw the circle instead of the default fade */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Copy button turns green while it says Copied */
+.copy-btn.copied { background: var(--sea); color: #0f2a30; }
+
+/* Cards opened from a link stop below the sticky header */
+.pcard, .ccard { scroll-margin-top: 96px; }
+
 /* Turn off motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

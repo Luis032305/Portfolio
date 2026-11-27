@@ -1,6 +1,10 @@
 // Respect users who prefer less motion
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Play an animation unless the visitor prefers less motion
+const easeOut = "cubic-bezier(.2, .7, .1, 1)";
+const play = (el, frames, opts) => reduceMotion || !el ? null : el.animate(frames, { easing: easeOut, ...opts });
+
 // Path back to the main folder ("" on the home page, "../" inside the html folder)
 const root = document.body.dataset.root || "";
 
@@ -74,14 +78,14 @@ const telLink = (profile.phone || "").replace(/[^\d+]/g, "");
 // Add the header and footer to every page
 function renderChrome() {
   const current = document.body.dataset.page;
-  const navLinks = pages.map(p => `<a href="${p.href}"${p.id === current ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("");
+  const navLinks = pages.map((p, i) => `<a href="${p.href}" style="--i:${i}"${p.id === current ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("");
   const brand = `<a href="${url("index.html")}" class="brand"><span class="brand-mark">${profile.initials}</span><span class="brand-text"><strong>${profile.name}</strong><span>${profile.title}</span></span></a>`;
 
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="site-header">
       <div class="wrap header-inner">
         ${brand}
-        <nav class="nav" id="nav" aria-label="Main">${navLinks}<a class="nav-cta" href="#contact">Contact me</a></nav>
+        <nav class="nav" id="nav" aria-label="Main">${navLinks}<a class="nav-cta" href="#contact" style="--i:${pages.length}">Contact me</a></nav>
         <div class="header-tools">
           <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">${icon("moon", "moon")}${icon("sun", "sun")}</button>
           <a class="btn btn-accent btn-small header-cta" href="#contact">Contact</a>
@@ -140,7 +144,13 @@ function renderChrome() {
 // Copy your email address with one click
 function setupCopy() {
   document.querySelectorAll(".copy-btn").forEach(btn => btn.addEventListener("click", () => {
-    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1800); };
+    // Pop the button and show a tick while "Copied" is visible
+    const done = () => {
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      play(btn, [{ transform: "scale(1)" }, { transform: "scale(1.16)" }, { transform: "scale(1)" }], { duration: 380 });
+      setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1800);
+    };
     // If copying is blocked, select the text so it can be copied by hand
     const fallback = () => getSelection().selectAllChildren(btn.previousElementSibling);
     if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, fallback);
@@ -161,8 +171,17 @@ function setupTheme() {
   label();
   btn.addEventListener("click", () => {
     const next = html.dataset.theme === "dark" ? "light" : "dark";
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(() => apply(next));
-    else apply(next);
+    if (!document.startViewTransition || reduceMotion) return apply(next);
+    // Spread the new theme out in a circle from the button
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const change = document.startViewTransition(() => apply(next));
+    change.ready.then(() => html.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 600, easing: easeOut, pseudoElement: "::view-transition-new(root)" }
+    )).catch(() => {});
+    play(btn, [{ transform: "rotate(0deg) scale(1)" }, { transform: "rotate(200deg) scale(1.15)" }, { transform: "rotate(360deg) scale(1)" }], { duration: 600 });
   });
 }
 
@@ -268,6 +287,24 @@ function setupFilters(bar, items, key, values, onChange) {
 }
 
 // Projects page with filters and search
+// Fade out cards that no longer match, then slide the matching ones in one after another
+let swapToken = 0;
+async function swapCards(cards, isMatch, animateAll) {
+  const token = ++swapToken;
+  const wasShown = new Set(cards.filter(c => !c.classList.contains("hide")));
+  const leaving = cards.filter(c => wasShown.has(c) && !isMatch(c));
+  const outs = reduceMotion ? [] : leaving.map(c => c.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.95)" }], { duration: 160, easing: "ease-in", fill: "forwards" }));
+  await Promise.all(outs.map(a => a.finished.catch(() => {})));
+  if (token !== swapToken) { outs.forEach(a => a.cancel()); return null; }
+  const showing = cards.filter(isMatch);
+  cards.forEach(c => c.classList.toggle("hide", !isMatch(c)));
+  outs.forEach(a => a.cancel());
+  showing.forEach(c => c.classList.add("in"));
+  showing.filter(c => animateAll || !wasShown.has(c)).slice(0, 12).forEach((c, n) =>
+    play(c, [{ opacity: 0, transform: "translateY(22px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: n * 55, fill: "backwards" }));
+  return showing.length;
+}
+
 function renderProjectsPage() {
   const grid = document.getElementById("projectGrid");
   if (!grid) return;
@@ -275,18 +312,17 @@ function renderProjectsPage() {
   const search = document.getElementById("search");
   const empty = document.getElementById("empty");
   let active = "All";
-  const apply = () => {
+  // Filter buttons replay the whole list; typing only animates cards that come back
+  const apply = async all => {
     const q = search.value.trim().toLowerCase();
-    let shown = 0;
-    grid.querySelectorAll(".pcard").forEach(card => {
-      const match = (active === "All" || card.dataset.cat === active) && card.dataset.text.includes(q);
-      card.classList.toggle("hide", !match);
-      if (match) { shown++; card.classList.add("in"); }
-    });
+    const shown = await swapCards([...grid.querySelectorAll(".pcard")], card => (active === "All" || card.dataset.cat === active) && card.dataset.text.includes(q), all);
+    if (shown === null) return;
+    const wasEmpty = empty.classList.contains("show");
     empty.classList.toggle("show", shown === 0);
+    if (shown === 0 && !wasEmpty) play(empty, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 360 });
   };
-  setupFilters(document.getElementById("filters"), projects, "category", [...new Set(projects.map(p => p.category))], v => { active = v; apply(); });
-  search.addEventListener("input", apply);
+  setupFilters(document.getElementById("filters"), projects, "category", [...new Set(projects.map(p => p.category))], v => { active = v; apply(true); });
+  search.addEventListener("input", () => apply(false));
 }
 
 // Certifications page with filters by issuer
@@ -295,11 +331,7 @@ function renderCertsPage() {
   if (!grid) return;
   grid.innerHTML = certifications.map(certCard).join("");
   setupFilters(document.getElementById("certFilters"), certifications, "group", [...new Set(certifications.map(c => c.group))], v => {
-    grid.querySelectorAll(".ccard").forEach(card => {
-      const match = v === "All" || card.dataset.group === v;
-      card.classList.toggle("hide", !match);
-      if (match) card.classList.add("in");
-    });
+    swapCards([...grid.querySelectorAll(".ccard")], card => v === "All" || card.dataset.group === v, true);
   });
 }
 
@@ -554,6 +586,29 @@ function playIntro() {
   setTimeout(done, 900);
 }
 
+// Pulse a teal ring around something so the eye finds it
+const spotlight = el => play(el, [
+  { boxShadow: "0 0 0 0 rgba(82, 171, 152, .7)", transform: "scale(1)" },
+  { boxShadow: "0 0 0 12px rgba(82, 171, 152, .25)", transform: "scale(1.025)", offset: .4 },
+  { boxShadow: "0 0 0 0 rgba(82, 171, 152, 0)", transform: "scale(1)" }
+], { duration: 1100 });
+
+// Highlight what a button jumps to: the contact card, or a project opened from another page
+function setupJumpHighlights() {
+  document.addEventListener("click", e => {
+    if (!e.target.closest('a[href="#contact"]')) return;
+    // Wait for the smooth scroll to reach the footer first
+    setTimeout(() => spotlight(document.querySelector(".mail-card")), reduceMotion ? 0 : 700);
+  });
+  const target = location.hash.startsWith("#project-") && document.getElementById(location.hash.slice(1));
+  if (target) {
+    setTimeout(() => {
+      target.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      setTimeout(() => spotlight(target), reduceMotion ? 0 : 600);
+    }, 250);
+  }
+}
+
 // Mobile menu
 function setupMenu() {
   const btn = document.getElementById("menuBtn");
@@ -600,6 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCopy();
   startClocks();
   setupMenu();
+  setupJumpHighlights();
   setupReveal();
   setupPageTransitions();
   playIntro();
