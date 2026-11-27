@@ -58,6 +58,7 @@ Rules:
 ## Motion
 
 - One signature moment per page at most: the sea underline drawing under "reliable" on the home page.
+- Picture viewer (`setupViewer()` in `script.js`, `.viewer` in CSS): blurred page behind, picture grows out of the clicked card, red round close button on the picture's top-right corner, name and "Open original" below, arrow buttons, a thumbnail strip, Left/Right/Escape keys and swipe on phones. Card pictures grow slightly with a teal ring and a "View" tag on hover. Keep all of this when changing cards.
 - `.reveal` slides content up 18px as it scrolls in. Content stays readable before it moves (opacity never starts at 0).
 - Everything must respect `prefers-reduced-motion`.
 

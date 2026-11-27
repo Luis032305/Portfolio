@@ -340,31 +340,159 @@ function renderPortraits() {
   });
 }
 
-// Open screenshots and certificates full size when clicked
-function setupLightbox() {
+// Full-screen picture viewer with arrows, thumbnails, keyboard and swipe support
+function setupViewer() {
   document.body.insertAdjacentHTML("beforeend", `
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-      <figure><img alt=""><figcaption><span></span><a class="btn btn-accent btn-small" target="_blank" rel="noopener">Open original</a></figcaption></figure>
-      <button class="lb-close" aria-label="Close">✕</button>
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Picture viewer">
+      <p class="viewer-count mono"></p>
+      <div class="viewer-stage">
+        <button class="viewer-nav prev" aria-label="Previous picture"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="viewer-frame">
+          <img class="viewer-img" alt="" draggable="false">
+          <button class="viewer-close" aria-label="Close viewer"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <button class="viewer-nav next" aria-label="Next picture"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="viewer-caption">
+        <strong class="viewer-title"></strong>
+        <a class="btn btn-accent btn-small viewer-open" target="_blank" rel="noopener">Open original ${icon("out")}</a>
+      </div>
+      <div class="viewer-strip" aria-label="All pictures"></div>
     </div>`);
-  const box = document.getElementById("lightbox");
-  const img = box.querySelector("img");
-  const caption = box.querySelector("figcaption span");
-  const open = box.querySelector("figcaption a");
-  const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
+
+  const v = document.getElementById("viewer");
+  const frame = v.querySelector(".viewer-frame");
+  const img = v.querySelector(".viewer-img");
+  const title = v.querySelector(".viewer-title");
+  const openBtn = v.querySelector(".viewer-open");
+  const count = v.querySelector(".viewer-count");
+  const strip = v.querySelector(".viewer-strip");
+  const ease = "cubic-bezier(.2, .7, .1, 1)";
+  let items = [], index = 0, busy = false;
+
+  // Run an animation and wait for it (skipped when motion is reduced)
+  const animate = (el, frames, ms) => reduceMotion ? Promise.resolve() : el.animate(frames, { duration: ms, easing: ease }).finished.catch(() => {});
+
+  // Size the picture to fit the screen while keeping its shape
+  const fit = () => {
+    if (!img.naturalWidth) return;
+    const small = innerWidth < 700;
+    const maxW = small ? innerWidth - 32 : Math.min(1100, innerWidth - 220);
+    const maxH = Math.max(180, innerHeight - (small ? 250 : 270));
+    img.style.width = Math.min(maxW, maxH * img.naturalWidth / img.naturalHeight) + "px";
+  };
+
+  // Show one picture: small version first, then swap in the large one when it loads
+  const show = async i => {
+    const it = items[i];
+    img.src = it.thumb;
+    img.alt = it.alt;
+    await img.decode().catch(() => {});
+    fit();
+    if (it.full !== it.thumb) {
+      const big = new Image();
+      big.onload = () => { if (items[index] === it) img.src = it.full; };
+      big.src = it.full;
+    }
+    title.textContent = it.title;
+    openBtn.hidden = !it.file;
+    if (it.file) openBtn.href = it.file;
+    count.textContent = `${i + 1} / ${items.length}`;
+    [...strip.children].forEach((b, n) => { b.classList.toggle("active", n === i); b.setAttribute("aria-current", n === i); });
+    strip.children[i]?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  // Gather every visible picture in the same grid as the one clicked
+  const collect = shot => {
+    const grid = shot.closest(".bento, .project-grid, .cert-grid") || document;
+    return [...grid.querySelectorAll(".pcard-media img, .ccard-media img")]
+      .filter(el => !el.closest(".hide"))
+      .map(el => ({ el, thumb: el.currentSrc || el.src, full: el.dataset.full || el.currentSrc || el.src, file: el.dataset.file || "", alt: el.alt, title: el.closest("article").querySelector("h3").textContent }));
+  };
+
+  // Grow the picture out of its card
+  const open = async shot => {
+    items = collect(shot);
+    index = Math.max(0, items.findIndex(it => it.el === shot));
+    strip.innerHTML = items.map((it, n) => `<button aria-label="Show ${attr(it.title)}"><img src="${it.thumb}" alt="" loading="lazy"></button>`).join("");
+    v.classList.toggle("single", items.length < 2);
+    frame.style.opacity = "0";
+    v.classList.add("open");
+    document.body.style.overflow = "hidden";
+    await show(index);
+    const from = shot.getBoundingClientRect(), to = frame.getBoundingClientRect();
+    animate(frame, [
+      { transform: `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px, ${from.top + from.height / 2 - (to.top + to.height / 2)}px) scale(${from.width / to.width})`, opacity: .4 },
+      { transform: "none", opacity: 1 }
+    ], 460);
+    frame.style.opacity = "";
+    v.querySelector(".viewer-close").focus({ preventScroll: true });
+  };
+
+  // Shrink back into the card if it's on screen, otherwise fade out
+  const close = async () => {
+    if (!v.classList.contains("open") || busy) return;
+    busy = true;
+    v.classList.add("closing");
+    const el = items[index]?.el, to = el?.getBoundingClientRect(), from = frame.getBoundingClientRect();
+    const onScreen = to && to.width && to.bottom > 0 && to.top < innerHeight;
+    // Keep the last frame until the viewer is hidden so nothing flashes
+    const out = reduceMotion ? null : frame.animate(onScreen
+      ? [{ transform: "none", opacity: 1 }, { transform: `translate(${to.left + to.width / 2 - (from.left + from.width / 2)}px, ${to.top + to.height / 2 - (from.top + from.height / 2)}px) scale(${to.width / from.width})`, opacity: .3 }]
+      : [{ transform: "none", opacity: 1 }, { transform: "scale(.92)", opacity: 0 }], { duration: 340, easing: ease, fill: "forwards" });
+    if (out) await out.finished.catch(() => {});
+    v.classList.remove("open", "closing");
+    document.body.style.overflow = "";
+    out?.cancel();
+    busy = false;
+  };
+
+  // Slide to the next or previous picture
+  const go = async (dir, target) => {
+    if (busy || items.length < 2) return;
+    busy = true;
+    const next = target ?? (index + dir + items.length) % items.length;
+    // Slide the old picture out and hold it hidden until the new one is ready
+    const out = reduceMotion ? null : frame.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 70}px)`, opacity: 0 }], { duration: 170, easing: ease, fill: "forwards" });
+    if (out) await out.finished.catch(() => {});
+    index = next;
+    await show(index);
+    const into = animate(frame, [{ transform: `translateX(${dir * 70}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], 300);
+    out?.cancel();
+    animate(v.querySelector(".viewer-caption"), [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 300);
+    await into;
+    busy = false;
+  };
+
   document.addEventListener("click", e => {
     const shot = e.target.closest(".pcard-media img, .ccard-media img");
-    if (shot) {
-      img.src = shot.dataset.full || shot.src;
-      img.alt = shot.alt;
-      caption.textContent = shot.closest("article").querySelector("h3").textContent;
-      open.hidden = !shot.dataset.file;
-      if (shot.dataset.file) open.href = shot.dataset.file;
-      box.classList.add("open");
-      document.body.style.overflow = "hidden";
-    } else if (box.classList.contains("open") && !e.target.closest("figure img, figcaption a")) close();
+    if (shot && !v.classList.contains("open")) return open(shot);
+    if (!v.classList.contains("open")) return;
+    const thumb = e.target.closest(".viewer-strip button");
+    if (thumb) { const n = [...strip.children].indexOf(thumb); if (n !== index) go(n > index ? 1 : -1, n); return; }
+    if (e.target.closest(".prev")) return go(-1);
+    if (e.target.closest(".next")) return go(1);
+    if (e.target.closest(".viewer-close") || !e.target.closest(".viewer-img, .viewer-caption a")) close();
   });
-  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+  addEventListener("keydown", e => {
+    if (!v.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+  });
+
+  // Swipe left or right on phones
+  let startX = null;
+  v.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+  v.addEventListener("touchend", e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50 && !e.target.closest(".viewer-strip")) go(dx < 0 ? 1 : -1);
+  });
+
+  addEventListener("resize", () => { if (v.classList.contains("open")) fit(); });
 }
 
 // Slide sections up as they scroll into view
@@ -427,7 +555,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderExperience();
   renderResume();
   renderPortraits();
-  setupLightbox();
+  setupViewer();
   setupTheme();
   setupCopy();
   startClocks();
