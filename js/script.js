@@ -2,13 +2,19 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = window.matchMedia("(hover: hover)").matches;
 
+// Path back to the main folder ("" on the home page, "../" inside the html folder)
+const root = document.body.dataset.root || "";
+
+// Turn a file path from the main folder into a link that works on the current page
+const url = path => /^(https?:|mailto:|\/)/.test(path) ? path : root + path;
+
 // Pages shown in the header and footer
 const pages = [
-  { href: "index.html", label: "Home", id: "home" },
-  { href: "about.html", label: "About", id: "about" },
-  { href: "experience.html", label: "Experience", id: "experience" },
-  { href: "projects.html", label: "Projects", id: "projects" },
-  { href: "resume.html", label: "Resume", id: "resume" }
+  { href: url("index.html"), label: "Home", id: "home" },
+  { href: url("html/about.html"), label: "About", id: "about" },
+  { href: url("html/experience.html"), label: "Experience", id: "experience" },
+  { href: url("html/projects.html"), label: "Projects", id: "projects" },
+  { href: url("html/resume.html"), label: "Resume", id: "resume" }
 ];
 
 // Simple line icons used across the site
@@ -81,7 +87,7 @@ function renderChrome() {
     <div class="texture" aria-hidden="true"></div>
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
     <header class="site-header" id="siteHeader">
-      <a href="index.html" class="logo"><span class="logo-mark">${profile.initials}</span><span>luis<b>.</b>dev</span></a>
+      <a href="${url("index.html")}" class="logo"><span class="logo-mark">${profile.initials}</span><span>luis<b>.</b>dev</span></a>
       <nav class="nav-links" id="navLinks">${navLinks}</nav>
       <a href="#contact" class="btn btn-primary btn-small header-cta">Hire Me</a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span></button>
@@ -95,14 +101,14 @@ function renderChrome() {
         <p>I'm open to full-time roles, internships and freelance work. Send me a message and I'll reply within a day.</p>
         <div class="cta">
           <a href="mailto:${profile.email}" class="btn btn-primary magnetic">${icon("mail")} Email Me</a>
-          <a href="resume.html" class="btn btn-ghost magnetic">${icon("user")} View Resume</a>
+          <a href="${url("html/resume.html")}" class="btn btn-ghost magnetic">${icon("user")} View Resume</a>
         </div>
       </div>
     </section>
     <footer class="site-footer">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="logo"><span class="logo-mark">${profile.initials}</span><span>luis<b>.</b>dev</span></a>
+          <a href="${url("index.html")}" class="logo"><span class="logo-mark">${profile.initials}</span><span>luis<b>.</b>dev</span></a>
           <p>${profile.title}. Building reliable systems and clean web apps, powered by curiosity and AI.</p>
           <div class="socials" style="margin-top:0">
             <a href="${profile.github}" target="_blank" rel="noopener" aria-label="GitHub">${icon("github")}</a>
@@ -143,7 +149,7 @@ function renderChrome() {
 // Build project cards into a container
 function projectCard(p, i) {
   const visual = p.image
-    ? `<img src="${p.image}" alt="${p.title} screenshot" loading="lazy">`
+    ? `<img src="${url(p.image)}" alt="${p.title} screenshot" loading="lazy">`
     : `<span class="glyph">${icon(categoryIcon[p.category] || "tools")}</span>`;
   return `
     <article class="project card reveal tilt" data-cat="${p.category}" data-text="${(p.title + " " + p.desc + " " + p.tags.join(" ")).toLowerCase().replace(/"/g, "&quot;")}">
@@ -285,8 +291,8 @@ function renderResume() {
 
   document.getElementById("printBtn").addEventListener("click", () => window.print());
   // Hide the download button on the live site until resume.pdf is uploaded
-  const dl = document.querySelector("a[href='resume.pdf']");
-  if (dl && location.protocol.startsWith("http")) fetch("resume.pdf", { method: "HEAD" }).then(r => { if (!r.ok) dl.remove(); }).catch(() => {});
+  const dl = document.querySelector("a[href$='resume.pdf']");
+  if (dl && location.protocol.startsWith("http")) fetch(dl.href, { method: "HEAD" }).then(r => { if (!r.ok) dl.remove(); }).catch(() => {});
 }
 
 // Typing animation for the role text

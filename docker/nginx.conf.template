@@ -1,0 +1,27 @@
+# Serve the portfolio on the port Render provides
+server {
+    listen ${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Compress text files so pages load faster
+    gzip on;
+    gzip_types text/css application/javascript image/svg+xml;
+
+    # Serve the file if it exists, otherwise show a 404
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Let browsers cache images, styles and scripts for an hour
+    location ~* \.(css|js|svg|png|jpg|jpeg|webp|pdf)$ {
+        expires 1h;
+    }
+
+    # Send visitors on a broken link back to the home page
+    error_page 404 = @home;
+    location @home {
+        return 302 /;
+    }
+}

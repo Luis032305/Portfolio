@@ -1,0 +1,6 @@
+# Files Docker does not need
+.git
+.vscode
+README.md
+Dockerfile
+.dockerignore

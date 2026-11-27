@@ -68,7 +68,7 @@ const experience = [
   { type: "cert", date: "2025", title: "AI Fluency / Claude Course", org: "Anthropic Academy", points: [] }
 ];
 
-// Projects (featured ones show on the home page, image is optional)
+// Projects (featured ones show on the home page, image is optional, e.g. "assets/my-project.png")
 const projects = [
   {
     title: "Personal Portfolio", category: "Web", featured: true,
