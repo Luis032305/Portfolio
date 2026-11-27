@@ -182,10 +182,15 @@ function renderCredStrip() {
     .map(([g, label]) => `<li><strong>${count(g)}</strong><span>${label}</span></li>`).join("");
 }
 
+// Labelled rows of language and tool chips on a project card
+const techRows = p => [["Languages", p.languages || [], "chip lang"], ["Tools", p.tags, "chip"]]
+  .filter(([, list]) => list.length)
+  .map(([label, list, cls]) => `<div class="tech-row"><span class="tech-label mono">${label}</span><div class="chips">${list.map(x => `<span class="${cls}">${x}</span>`).join("")}</div></div>`).join("");
+
 // Project card
 function projectCard(p, i) {
   const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(p.title)} screenshot full size" onerror="this.remove()">` : "";
-  const text = attr([p.title, p.desc, p.category, ...p.tags].join(" ").toLowerCase());
+  const text = attr([p.title, p.desc, p.category, ...(p.languages || []), ...p.tags].join(" ").toLowerCase());
   return `
     <article class="pcard reveal" id="project-${i + 1}" data-cat="${attr(p.category)}" data-text="${text}">
       <div class="pcard-media">
@@ -196,7 +201,7 @@ function projectCard(p, i) {
         <div class="pcard-meta"><span class="pill">${p.category}</span><span class="mono muted">${p.year || ""}</span></div>
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
-        <div class="chips">${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+        ${techRows(p)}
         <div class="links">
           ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener">${icon("github")} Source code</a>` : ""}
           ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${icon("out")} Live site</a>` : ""}
@@ -315,7 +320,7 @@ function renderExperience() {
   document.getElementById("projectList").innerHTML = projects.map((p, i) => `
     <div class="tl-item reveal">
       <div class="tl-head"><h3>${p.title}</h3><span class="pill">${p.category}</span></div>
-      <p class="tl-org">${p.tags.join(" · ")}</p>
+      <p class="tl-org"><strong>Languages:</strong> ${(p.languages || []).join(", ")}${p.tags.length ? ` · <strong>Tools:</strong> ${p.tags.join(", ")}` : ""}</p>
       <ul><li>${p.desc}</li></ul>
       <a class="link-arrow tl-link" href="projects.html#project-${i + 1}">See project ${icon("arrow")}</a>
     </div>`).join("");
@@ -339,7 +344,7 @@ function renderResume() {
     <section><h2>Profile</h2><p>${profile.summary}</p></section>
     ${experience.some(e => e.type === "work") ? `<section><h2>Experience</h2><div>${experience.filter(e => e.type === "work").map(entry).join("")}</div></section>` : ""}
     <section><h2>Education</h2><div>${experience.filter(e => e.type === "education").map(entry).join("")}</div></section>
-    <section><h2>Projects</h2><div>${projects.map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${p.tags.join(" · ")}</span></div><p>${p.desc}</p></div>`).join("")}</div></section>
+    <section><h2>Projects</h2><div>${projects.map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${(p.languages || []).join(" · ")}</span></div><p>${p.desc}${p.tags.length ? ` Tools: ${p.tags.join(", ")}.` : ""}</p></div>`).join("")}</div></section>
     <section><h2>Skills</h2><div class="r-skills">${skillGroups.map(g => `<div><strong>${g.name}</strong><p>${g.items.join(", ")}</p></div>`).join("")}</div></section>
     <section><h2>Certifications</h2><div>
       ${["Cisco", "Saylor Academy"].map(g => `<div class="r-item"><strong>${g === "Cisco" ? "Cisco Networking Academy" : g}</strong><p>${certifications.filter(c => c.group === g).map(c => `${c.title} (${c.date})`).join("; ")}</p></div>`).join("")}

@@ -242,6 +242,11 @@ body::before {
 .pcard h3 { font-size: 1.28rem; }
 .pcard p { color: var(--ink-2); font-size: .96rem; }
 .pcard .chips { margin-top: 4px; }
+/* Languages and tools rows on project cards */
+.tech-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: start; gap: 10px; margin-top: 4px; }
+.tech-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 6px; }
+.chip.lang { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.tl-org strong { font-weight: 600; color: var(--ink-2); }
 .pcard .links { display: flex; gap: 18px; margin-top: auto; padding-top: 8px; }
 .pcard .links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .92rem; color: var(--accent-text); }
 .pcard .links a:hover { text-decoration: underline; text-underline-offset: 3px; }

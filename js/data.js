@@ -80,47 +80,47 @@ const certifications = [
   {title: "Server Virtualization and Disaster Recovery", issuer: "San Sebastian College Recoletos de Cavite, IT Days 2024", group: "Seminars", date: "Apr 2024", status: "Attended", credentialId: "", file: "Seminar 2024 - Server Virtualization and Disaster Recovery Certificate.pdf", skills: []}
 ];
 
-// Projects (category: Software or Web; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
+// Projects (languages are the programming languages used, tags are tools and topics; category: Software or Web; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
 const projects = [
   {
     title: "Personal Portfolio", category: "Web", year: "2026", featured: true,
     desc: "This website. A multi-page portfolio with light and dark modes, a mobile layout and a certificate gallery, built with plain HTML, CSS and JavaScript and deployed with Docker.",
-    tags: ["HTML", "CSS", "JavaScript", "Docker"], image: "portfolio.jpg",
+    languages: ["HTML", "CSS", "JavaScript"], tags: ["Docker", "Responsive design"], image: "portfolio.jpg",
     github: "https://github.com/Luis032305/Portfolio", live: ""
   },
   {
     title: "Comicborne", category: "Software", year: "", featured: true,
     desc: "A comics store and management system with user accounts, a credits wallet, a shopping cart, inventory and new-arrival listings. Group project where I was the main developer.",
-    tags: ["Java", "SQL Server"], image: "comicborne.png", github: "", live: ""
+    languages: ["Java", "SQL"], tags: ["SQL Server (SSMS)"], image: "comicborne.png", github: "", live: ""
   },
   {
     title: "Panzer Store System", category: "Software", year: "", featured: true,
     desc: "An inventory and sales system for a tank model store, with secure login and account creation. Group project where I was the main developer.",
-    tags: ["C#", "SQL Server"], image: "panzer-store-system.png", github: "", live: ""
+    languages: ["C#", "SQL"], tags: ["SQL Server (SSMS)"], image: "panzer-store-system.png", github: "", live: ""
   },
   {
     title: "Ashen Cipher", category: "Software", year: "",
     desc: "A login system built for Information Security and Assurance 1 that stores credentials using a custom-made cipher for encryption and decryption. Group project where I was the main developer.",
-    tags: ["Python", "Tkinter", "SQL Server", "Cryptography"], image: "ashen-cipher.png", github: "", live: ""
+    languages: ["Python", "SQL"], tags: ["Tkinter", "SQL Server (SSMS)", "Cryptography"], image: "ashen-cipher.png", github: "", live: ""
   },
   {
     title: "Toy Military Aircraft Store System", category: "Software", year: "",
     desc: "An inventory and sales management system for a toy aircraft store, with browsing, a cart, order tracking and user profiles. Group project where I was the main developer.",
-    tags: ["C#", "MySQL"], image: "toy-military-aircraft-store.png", github: "", live: ""
+    languages: ["C#", "SQL"], tags: ["MySQL"], image: "toy-military-aircraft-store.png", github: "", live: ""
   },
   {
     title: "Sebastinong Grade Program", category: "Software", year: "",
     desc: "A college grades management system with separate admin and student access. Group project where I was the main developer.",
-    tags: ["Java", "MySQL"], image: "sebastinong-grade-program.png", github: "", live: ""
+    languages: ["Java", "SQL"], tags: ["MySQL"], image: "sebastinong-grade-program.png", github: "", live: ""
   },
   {
     title: "CPU Scheduling Simulator", category: "Software", year: "",
     desc: "A console program for Platform Technologies that simulates CPU scheduling algorithms: SJF, LJF, FCFS, Priority, SRTF and LRTF. Group project where I was the main developer.",
-    tags: ["C", "Algorithms", "Operating systems"], image: "cpu-scheduling-simulator.png", github: "", live: ""
+    languages: ["C"], tags: ["Algorithms", "Operating systems"], image: "cpu-scheduling-simulator.png", github: "", live: ""
   },
   {
     title: "Academic Grades Project", category: "Software", year: "",
     desc: "A console grades management system for Grade 12 that adds, updates, searches and deletes student records and prints report cards.",
-    tags: ["Java"], image: "academic-grades-project.png", github: "", live: ""
+    languages: ["Java"], tags: ["Console app"], image: "academic-grades-project.png", github: "", live: ""
   }
 ];
