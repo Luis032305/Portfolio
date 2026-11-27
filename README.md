@@ -2,12 +2,21 @@
 
 My personal IT portfolio website, built with HTML, CSS and JavaScript.
 
+## Pages
+
+- `index.html`: Home
+- `about.html`: About me and skills
+- `experience.html`: Work, education and certifications
+- `projects.html`: All projects with filters and search
+- `resume.html`: Printable resume
+
 ## Editing
 
-- **Projects:** edit the `projects` list at the top of `script.js`
-- **Text, skills, experience:** edit `index.html`
+- **Content (profile, skills, experience, projects):** edit `data.js`. Every page and the resume update automatically.
+- **Page text:** edit the `.html` files
 - **Colors:** change the variables at the top of `style.css`
-- **Resume:** add your resume as `resume.pdf` in this folder
+- **Resume PDF:** add your resume as `resume.pdf` in this folder
+- **Photo:** add `photo.jpg` and follow the note in `about.html`
 
 ## Running locally
 

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Luis Madlangbayan</title>
+  <meta name="description" content="Web, IT and AI projects built by Luis Madlangbayan.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="projects">
+  <main>
+    <!-- Page title -->
+    <section class="page-hero">
+      <p class="crumbs reveal"><a href="index.html">home</a> / projects</p>
+      <h1 class="reveal">Things I've <span class="gradient-text">built</span></h1>
+      <p class="reveal">Web apps, IT setups and AI experiments. Filter by type or search by technology.</p>
+    </section>
+
+    <section class="section" style="padding-top:40px">
+      <!-- Filters and search -->
+      <div class="toolbar reveal">
+        <div class="filters" id="filters"></div>
+        <label class="search">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="search" placeholder="Search e.g. PHP, network..." aria-label="Search projects">
+        </label>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+      <p class="empty" id="empty">No projects match that search yet.</p>
+    </section>
+  </main>
+</body>
+</html>

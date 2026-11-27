@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Luis Madlangbayan</title>
+  <meta name="description" content="About Luis Madlangbayan: background, skills and the tools he works with.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="about">
+  <main>
+    <!-- Page title -->
+    <section class="page-hero">
+      <p class="crumbs reveal"><a href="index.html">home</a> / about</p>
+      <h1 class="reveal">The person behind <span class="gradient-text">the code</span></h1>
+      <p class="reveal">A quick look at who I am, how I work and what I'm good at.</p>
+    </section>
+
+    <!-- Bio and quick facts -->
+    <section class="section" style="padding-top:40px">
+      <div class="about-grid">
+        <div class="reveal">
+          <!-- Replace the initials with your photo: <img src="photo.jpg" alt="Luis Madlangbayan"> -->
+          <div class="avatar">LM</div>
+          <ul class="facts card">
+            <li><span>Location</span><strong>Philippines</strong></li>
+            <li><span>Education</span><strong>BS Information Technology</strong></li>
+            <li><span>Focus</span><strong>IT Support · Web Dev</strong></li>
+            <li><span>Status</span><strong class="ok">Available for hire</strong></li>
+          </ul>
+        </div>
+        <div class="about-text reveal">
+          <span class="kicker">My story</span>
+          <h2 style="font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.2;margin:8px 0 22px">I like fixing things, building things and making them work <span class="gradient-text">better</span>.</h2>
+          <p>I'm an <strong>IT professional</strong> who enjoys the whole picture: setting up and troubleshooting systems, building web applications, and automating the boring parts so teams can focus on what matters.</p>
+          <p>I learn fast and I write down what I learn. When something breaks, I stay calm, find the root cause and make sure it doesn't happen again.</p>
+          <p>I also use <strong>AI tools like Claude</strong> every day for code reviews, debugging, writing documentation and building prototypes. I know how to get good results from AI and when to double-check them.</p>
+          <p>I'm looking for a team where I can <strong>contribute from day one</strong> and keep growing.</p>
+          <div class="cta" style="margin-top:28px">
+            <a href="resume.html" class="btn btn-primary magnetic">View Resume</a>
+            <a href="experience.html" class="btn btn-ghost magnetic">My Experience</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Skills</span>
+          <h2>What I bring to the table</h2>
+        </div>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+      <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+    </section>
+
+    <!-- Work values -->
+    <section class="section">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">How I work</span>
+          <h2>What you can expect from me</h2>
+        </div>
+      </div>
+      <div class="values">
+        <div class="value card reveal tilt">
+          <div class="icon-box"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Fast Learner</h3>
+          <p>I pick up new tools and systems quickly and I'm not afraid to ask good questions.</p>
+        </div>
+        <div class="value card reveal tilt">
+          <div class="icon-box"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Clear Communicator</h3>
+          <p>I explain technical problems in plain language so everyone stays on the same page.</p>
+        </div>
+        <div class="value card reveal tilt">
+          <div class="icon-box"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <h3>Detail-Oriented</h3>
+          <p>I test my work, document my fixes and care about getting things right.</p>
+        </div>
+        <div class="value card reveal tilt">
+          <div class="icon-box"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg></div>
+          <h3>Team Player</h3>
+          <p>I'm happy to help others, share what I know and take feedback well.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
