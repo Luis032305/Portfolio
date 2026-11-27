@@ -27,7 +27,11 @@ The palette is fixed. Never add a new hue.
 | `--bg` | #f2f2f2 | Page background, home hero |
 | `--sea` / `--accent` | #52ab98 | Buttons on teal, pills, highlights, status dots |
 
-The header and footer are teal. Everything between them is light (in dark mode, dark). The home hero and the page title sections are light with the faint network pattern (`.mesh`); never make them teal.
+The header and footer are teal. Everything between them is light (in dark mode, dark). The home hero and the page title sections are light (`.mesh`); never make them teal.
+
+Background texture: the user's interlocking line pattern, tiled at 520px. `--texture` points to `assets/images/texture-light.png` (faint teal lines) or `texture-dark.png` (faint mist lines) per theme. It sits on the page background, `.band-surface`, `.band-soft`, `.mesh` sections and the footer. Never swap it for dots, grids or network patterns.
+
+The home hero's right side is the user's photo card (`.hero-photo`) with real certificate counts from `data.js`. Don't put a status panel or any fake dashboard there.
 
 Rules:
 - Use tokens only (`var(--ink)`, `var(--surface)` and so on). Never write a hex colour inside a component rule.
@@ -53,7 +57,7 @@ Rules:
 
 ## Motion
 
-- One signature moment per page at most: the sea underline drawing under "reliable" and the uptime bars on the home page.
+- One signature moment per page at most: the sea underline drawing under "reliable" on the home page.
 - `.reveal` slides content up 18px as it scrolls in. Content stays readable before it moves (opacity never starts at 0).
 - Everything must respect `prefers-reduced-motion`.
 
@@ -67,7 +71,8 @@ Rules:
 ## Content
 
 - Luis is an aspiring software engineer with an IT background. Lead with software engineering, and present IT experience as support for it.
-- Never mention AI, Claude or AI tools anywhere on the website: not in copy, skills, projects, certifications or the resume. Claude skills belong only in this `.claude` folder.
+- Never mention AI, Claude or AI tools anywhere on the website: not in copy, skills, projects or the resume. Claude skills belong only in this `.claude` folder. The only exception is a real certificate's title, which is shown exactly as printed.
+- Certificates: originals live in `assets/images/certificates`, previews in `previews/<same name>.thumb.jpg` (640px) and `.full.jpg` (1400px). Cards show the preview, the viewer shows the full preview, and "View PDF" opens the original. PDF previews are made by rendering page 1 with pdf.js in headless Edge.
 
 ## Avoid
 

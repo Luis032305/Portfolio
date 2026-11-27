@@ -15,7 +15,10 @@ const folders = {
 };
 
 // Turn a file name into a full image path (full paths and links are left as they are)
-const imagePath = (name, folder) => url(name.includes("/") ? name : folder + name);
+const imagePath = (name, folder) => url(name.includes("/") ? name : folder + encodeURI(name));
+
+// Preview images made from each certificate (size is "thumb" or "full")
+const certPreview = (c, size) => url(folders.certificates + "previews/" + encodeURI(c.file.replace(/\.(pdf|jpe?g|png)$/i, `.${size}.jpg`)));
 
 // Make text safe to put inside an HTML attribute
 const attr = text => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -159,14 +162,13 @@ function startClocks() {
   setInterval(tick, 20000);
 }
 
-// Fill the system status panel on the home page
-function renderStatus() {
-  const bars = document.getElementById("bars");
-  if (!bars) return;
-  bars.innerHTML = Array.from({ length: 60 }, (_, n) => `<i style="--n:${n}"></i>`).join("");
-  if (!profile.available) {
-    document.getElementById("statusTitle").innerHTML = `<span class="dot" style="background:var(--mist)"></span> Not taking new roles`;
-  }
+// Certificate counts under the photo on the home page
+function renderCredStrip() {
+  const strip = document.getElementById("credStrip");
+  if (!strip) return;
+  const count = g => certifications.filter(c => c.group === g).length;
+  strip.innerHTML = [["Cisco", "Cisco courses"], ["Saylor Academy", "Saylor Academy courses"], ["Seminars", "IT seminars"]]
+    .map(([g, label]) => `<li><strong>${count(g)}</strong><span>${label}</span></li>`).join("");
 }
 
 // Project card
@@ -192,21 +194,27 @@ function projectCard(p, i) {
     </article>`;
 }
 
-// Certification card
+// Certification card showing a preview of the real certificate
 function certCard(c) {
-  const img = c.image ? `<img src="${imagePath(c.image, folders.certificates)}" alt="${attr(c.title)} certificate" loading="lazy" onerror="this.remove()">` : "";
+  const original = imagePath(c.file, folders.certificates);
+  const kind = /\.pdf$/i.test(c.file) ? "PDF" : "image";
+  // If a preview is missing, image certificates show the original and PDFs show the badge
+  const fallback = kind === "image" ? `this.onerror=null;this.src='${original}'` : "this.remove()";
   return `
-    <article class="ccard reveal" data-status="${attr(c.status)}">
-      <div class="ccard-media"><span class="seal">${icon("award")}</span>${img}</div>
+    <article class="ccard reveal" data-group="${attr(c.group)}">
+      <div class="ccard-media">
+        <span class="seal">${icon("award")}</span>
+        <img src="${certPreview(c, "thumb")}" data-full="${certPreview(c, "full")}" data-file="${original}" alt="${attr(c.title)} certificate" loading="lazy" onerror="${fallback}">
+      </div>
       <div class="ccard-body">
-        <div class="pcard-meta"><span class="pill ${c.status === "Earned" ? "" : "pending"}">${c.status}</span><span class="mono muted">${c.date}</span></div>
+        <div class="pcard-meta"><span class="pill ${c.status === "Attended" ? "pending" : ""}">${c.status}</span><span class="mono muted">${c.date}</span></div>
         <h3>${c.title}</h3>
         <dl>
           <dt>Issuer</dt><dd>${c.issuer}</dd>
-          ${c.credentialId ? `<dt>Credential</dt><dd class="mono">${c.credentialId}</dd>` : ""}
+          ${c.credentialId ? `<dt>Certificate ID</dt><dd class="mono">${c.credentialId}</dd>` : ""}
         </dl>
-        <div class="chips">${c.skills.map(s => `<span class="chip">${s}</span>`).join("")}</div>
-        ${c.url ? `<div class="links"><a class="link-arrow" href="${c.url}" target="_blank" rel="noopener">Verify credential ${icon("out")}</a></div>` : ""}
+        ${c.skills.length ? `<div class="chips">${c.skills.map(s => `<span class="chip">${s}</span>`).join("")}</div>` : ""}
+        <div class="links"><a class="link-arrow" href="${original}" target="_blank" rel="noopener">View ${kind} ${icon("out")}</a></div>
       </div>
     </article>`;
 }
@@ -216,7 +224,7 @@ function renderHome() {
   const featured = document.getElementById("featured");
   if (featured) featured.innerHTML = projects.map((p, i) => p.featured ? projectCard(p, i) : "").join("");
   const certs = document.getElementById("certPreview");
-  if (certs) certs.innerHTML = certifications.slice(0, 3).map(certCard).join("");
+  if (certs) certs.innerHTML = certifications.filter(c => c.featured).slice(0, 3).map(certCard).join("");
 }
 
 // Skill cards
@@ -265,14 +273,14 @@ function renderProjectsPage() {
   search.addEventListener("input", apply);
 }
 
-// Certifications page with status filters
+// Certifications page with filters by issuer
 function renderCertsPage() {
   const grid = document.getElementById("certGrid");
   if (!grid) return;
   grid.innerHTML = certifications.map(certCard).join("");
-  setupFilters(document.getElementById("certFilters"), certifications, "status", [...new Set(certifications.map(c => c.status))], v => {
+  setupFilters(document.getElementById("certFilters"), certifications, "group", [...new Set(certifications.map(c => c.group))], v => {
     grid.querySelectorAll(".ccard").forEach(card => {
-      const match = v === "All" || card.dataset.status === v;
+      const match = v === "All" || card.dataset.group === v;
       card.classList.toggle("hide", !match);
       if (match) card.classList.add("in");
     });
@@ -313,7 +321,10 @@ function renderResume() {
     <section><h2>Education</h2><div>${experience.filter(e => e.type === "education").map(entry).join("")}</div></section>
     <section><h2>Skills</h2><div class="r-skills">${skillGroups.map(g => `<div><strong>${g.name}</strong><p>${g.items.join(", ")}</p></div>`).join("")}</div></section>
     <section><h2>Projects</h2><div>${projects.filter(p => p.featured).map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${p.tags.join(" · ")}</span></div><p>${p.desc}</p></div>`).join("")}</div></section>
-    <section><h2>Certifications</h2><ul>${certifications.map(c => `<li><strong>${c.title}</strong>, ${c.issuer} (${c.status === "Earned" ? c.date : c.status.toLowerCase()})</li>`).join("")}</ul></section>`;
+    <section><h2>Certifications</h2><div>
+      ${["Cisco", "Saylor Academy"].map(g => `<div class="r-item"><strong>${g === "Cisco" ? "Cisco Networking Academy" : g}</strong><p>${certifications.filter(c => c.group === g).map(c => `${c.title} (${c.date})`).join("; ")}</p></div>`).join("")}
+      <div class="r-item"><strong>Seminars</strong><p>Attended ${certifications.filter(c => c.group === "Seminars").length} IT seminars at San Sebastian College Recoletos de Cavite (2024–2025), including DevOps, Data Architecture, Server Virtualization and Disaster Recovery, and Python Game Development using PyGame.</p></div>
+    </div></section>`;
 
   document.getElementById("printBtn").addEventListener("click", () => print());
   // Hide the download button on the live site until resume.pdf is uploaded
@@ -333,22 +344,25 @@ function renderPortraits() {
 function setupLightbox() {
   document.body.insertAdjacentHTML("beforeend", `
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-      <figure><img alt=""><figcaption></figcaption></figure>
+      <figure><img alt=""><figcaption><span></span><a class="btn btn-accent btn-small" target="_blank" rel="noopener">Open original</a></figcaption></figure>
       <button class="lb-close" aria-label="Close">✕</button>
     </div>`);
   const box = document.getElementById("lightbox");
   const img = box.querySelector("img");
-  const caption = box.querySelector("figcaption");
+  const caption = box.querySelector("figcaption span");
+  const open = box.querySelector("figcaption a");
   const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
   document.addEventListener("click", e => {
     const shot = e.target.closest(".pcard-media img, .ccard-media img");
     if (shot) {
-      img.src = shot.src;
+      img.src = shot.dataset.full || shot.src;
       img.alt = shot.alt;
       caption.textContent = shot.closest("article").querySelector("h3").textContent;
+      open.hidden = !shot.dataset.file;
+      if (shot.dataset.file) open.href = shot.dataset.file;
       box.classList.add("open");
       document.body.style.overflow = "hidden";
-    } else if (box.classList.contains("open") && !e.target.closest("figure img")) close();
+    } else if (box.classList.contains("open") && !e.target.closest("figure img, figcaption a")) close();
   });
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
@@ -405,7 +419,7 @@ function setupPageTransitions() {
 // Start everything once the page loads
 document.addEventListener("DOMContentLoaded", () => {
   renderChrome();
-  renderStatus();
+  renderCredStrip();
   renderHome();
   renderCaps();
   renderProjectsPage();
