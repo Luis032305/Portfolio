@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luis Madlangbayan | IT Portfolio</title>
+  <meta name="description" content="Portfolio of Luis Madlangbayan, IT professional, web developer and AI-assisted builder.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0f17'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%237cf5c4' font-family='monospace' font-weight='700'>LM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="progress" id="progress"></div>
+
+  <!-- Animated background -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">&lt;LM<span>/</span>&gt;</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+      <a href="resume.pdf" class="btn btn-small" download>Resume ↓</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <span class="badge reveal"><span class="pulse"></span> Open to IT &amp; Developer roles</span>
+        <h1 class="reveal">Hi, I'm <span class="gradient-text">Luis Madlangbayan</span></h1>
+        <p class="role reveal">I'm a <span class="typed" id="typed"></span><span class="caret">|</span></p>
+        <p class="lead reveal">I build reliable systems, clean web apps and smart workflows, and I use AI tools like Claude to ship faster without cutting corners.</p>
+        <div class="cta reveal">
+          <a href="#projects" class="btn btn-primary magnetic">View My Work</a>
+          <a href="resume.pdf" class="btn btn-ghost magnetic" download>Download Resume</a>
+        </div>
+        <div class="socials reveal">
+          <a href="https://github.com/Luis032305" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          </a>
+          <a href="mailto:your.email@example.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l10 6.3 10-6.3V6H2zm20 2.9-9.5 6a1 1 0 0 1-1 0L2 8.9V18h20V8.9z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal card -->
+      <div class="terminal reveal tilt" aria-label="Terminal introduction">
+        <div class="term-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">luis@portfolio: ~</span>
+        </div>
+        <pre class="term-body" id="termBody"></pre>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat reveal"><span class="num" data-count="10">0</span><span class="plus">+</span><p>Projects Built</p></div>
+      <div class="stat reveal"><span class="num" data-count="15">0</span><span class="plus">+</span><p>Technologies</p></div>
+      <div class="stat reveal"><span class="num" data-count="3">0</span><span class="plus">+</span><p>Certifications</p></div>
+      <div class="stat reveal"><span class="num" data-count="100">0</span><span class="plus">%</span><p>Willing to Learn</p></div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="kicker">01 / About</span>
+        <h2>Problem solver with an IT core</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm an IT professional who enjoys the full picture: setting up and troubleshooting systems, building web applications, and automating the boring parts so teams can focus on what matters.</p>
+          <p>I learn fast, document what I do, and I'm comfortable working with modern AI tools. I use Claude for code reviews, debugging, writing documentation and prototyping, which helps me deliver quality work quickly.</p>
+          <p>I'm looking for a team where I can contribute from day one and keep growing.</p>
+        </div>
+        <ul class="facts reveal">
+          <li><span>📍 Location</span><strong>Philippines</strong></li>
+          <li><span>🎓 Education</span><strong>BS Information Technology</strong></li>
+          <li><span>💼 Focus</span><strong>IT Support · Web Dev · Automation</strong></li>
+          <li><span>🤖 AI Tools</span><strong>Claude, Claude Code, Prompt Design</strong></li>
+          <li><span>✅ Status</span><strong class="ok">Available for hire</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <span class="kicker">02 / Skills</span>
+        <h2>What I bring to the table</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">⌨️</div>
+          <h3>Web Development</h3>
+          <div class="bar" data-level="85"><span>HTML &amp; CSS</span><i></i></div>
+          <div class="bar" data-level="75"><span>JavaScript</span><i></i></div>
+          <div class="bar" data-level="65"><span>PHP / MySQL</span><i></i></div>
+          <div class="bar" data-level="60"><span>React</span><i></i></div>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">🖧</div>
+          <h3>IT &amp; Systems</h3>
+          <div class="bar" data-level="85"><span>Hardware &amp; Troubleshooting</span><i></i></div>
+          <div class="bar" data-level="75"><span>Networking (TCP/IP, LAN)</span><i></i></div>
+          <div class="bar" data-level="70"><span>Windows &amp; Linux Admin</span><i></i></div>
+          <div class="bar" data-level="60"><span>Cybersecurity Basics</span><i></i></div>
+        </div>
+        <div class="skill-card reveal tilt featured">
+          <div class="skill-icon">✦</div>
+          <h3>AI &amp; Claude Skills</h3>
+          <div class="bar" data-level="90"><span>Prompt Engineering</span><i></i></div>
+          <div class="bar" data-level="85"><span>Claude Code (AI pair programming)</span><i></i></div>
+          <div class="bar" data-level="75"><span>AI-Assisted Debugging &amp; Docs</span><i></i></div>
+          <div class="bar" data-level="65"><span>Claude API Integration</span><i></i></div>
+        </div>
+        <div class="skill-card reveal tilt">
+          <div class="skill-icon">🧰</div>
+          <h3>Tools &amp; Soft Skills</h3>
+          <div class="bar" data-level="80"><span>Git &amp; GitHub</span><i></i></div>
+          <div class="bar" data-level="70"><span>Python Scripting</span><i></i></div>
+          <div class="bar" data-level="90"><span>Communication</span><i></i></div>
+          <div class="bar" data-level="90"><span>Teamwork &amp; Adaptability</span><i></i></div>
+        </div>
+      </div>
+
+      <!-- Infinite tech marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>PHP</span><span>MySQL</span><span>Python</span><span>Git</span><span>Linux</span><span>Windows Server</span><span>Networking</span><span>Claude</span><span>Claude Code</span><span>VS Code</span><span>Figma</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>PHP</span><span>MySQL</span><span>Python</span><span>Git</span><span>Linux</span><span>Windows Server</span><span>Networking</span><span>Claude</span><span>Claude Code</span><span>VS Code</span><span>Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="kicker">03 / Projects</span>
+        <h2>Things I've built</h2>
+        <p class="sub">Click a filter to explore. Every project is on my GitHub.</p>
+      </div>
+      <div class="filters reveal" id="filters"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- Journey timeline -->
+    <section class="section" id="journey">
+      <div class="section-head reveal">
+        <span class="kicker">04 / Journey</span>
+        <h2>Experience &amp; education</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <span class="t-date">2025 – Present</span>
+          <h3>IT Intern / Junior IT Role</h3>
+          <p class="t-org">Company Name</p>
+          <p>Provided technical support, maintained hardware and network equipment, and documented fixes for the team.</p>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-date">2022 – 2026</span>
+          <h3>BS Information Technology</h3>
+          <p class="t-org">Your University</p>
+          <p>Studied programming, networking, databases and systems analysis. Built several projects as part of coursework.</p>
+        </div>
+        <div class="t-item reveal">
+          <span class="t-date">Certifications</span>
+          <h3>Certificates &amp; Courses</h3>
+          <p class="t-org">Add yours here</p>
+          <p>Example: CompTIA A+, Cisco CCNA, Google IT Support, Anthropic AI courses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="contact-card reveal">
+        <span class="kicker">05 / Contact</span>
+        <h2>Let's build something <span class="gradient-text">together</span>.</h2>
+        <p>I'm currently open to full-time roles, internships and freelance work. My inbox is always open.</p>
+        <div class="cta center">
+          <a href="mailto:your.email@example.com" class="btn btn-primary magnetic">Say Hello 👋</a>
+          <a href="resume.pdf" class="btn btn-ghost magnetic" download>Get My Resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by Luis Madlangbayan · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
