@@ -2,46 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work · Luis Madlangbayan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects · Luis Madlangbayan</title>
   <meta name="description" content="Web, IT and AI projects by Luis Madlangbayan.">
-  <!-- Apply the saved or system theme before the page draws -->
-  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <meta name="theme-color" content="#2b6777">
+  <!-- Use the saved theme, or follow the device setting -->
+  <script>(function () { var t; try { t = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.classList.add("js"); })();</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/data.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 <body data-page="projects" data-root="../">
-  <main class="wrap">
+  <main>
     <!-- Page title -->
-    <section class="page-hero">
-      <div class="meta-row mono">
-        <span><a href="../index.html">Index</a>&nbsp;/&nbsp;Work</span>
-        <span>Page 04 of 05</span>
-        <span>IT Professional &amp; Web Developer</span>
-        <span><i class="status-dot"></i> Available for work</span>
-      </div>
-      <h1 class="page-title display"><span class="line"><span>Work<span class="accent">.</span><sup id="workCount"></sup></span></span></h1>
-      <div class="grid page-lead reveal">
+    <section class="band-teal page-head">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html">Home</a><span>/</span><span>Projects</span></p>
+        <h1>Projects</h1>
         <p>Web apps, IT setups and AI experiments. Filter by type or search by technology.</p>
       </div>
     </section>
 
-    <!-- Project list -->
-    <section class="section" style="padding-top:96px">
-      <div class="toolbar">
-        <div class="tabs" id="tabs"></div>
-        <label class="search">
-          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" id="search" placeholder="Search, e.g. PHP or network" aria-label="Search projects">
-        </label>
+    <!-- Filters and project list -->
+    <section class="band">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="filters" id="filters" aria-label="Filter projects by type"></div>
+          <label class="search">
+            <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="search" placeholder="Search, e.g. PHP or network" aria-label="Search projects">
+          </label>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
+        <p class="empty" id="empty">No projects match that search. Try another word or pick "All".</p>
       </div>
-      <div class="work-grid" id="workGrid"></div>
-      <p class="empty mono" id="empty">No projects match that search.</p>
     </section>
   </main>
 </body>

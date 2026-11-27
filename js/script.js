@@ -1,6 +1,5 @@
 // Respect users who prefer less motion
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canHover = matchMedia("(hover: hover)").matches;
 
 // Path back to the main folder ("" on the home page, "../" inside the html folder)
 const root = document.body.dataset.root || "";
@@ -9,263 +8,289 @@ const root = document.body.dataset.root || "";
 const url = path => /^(https?:|mailto:|\/)/.test(path) ? path : root + path;
 
 // Folders where photos are dropped
-const profileFolder = "assets/images/profile/";
-const projectFolder = "assets/images/projects/";
+const folders = {
+  profile: "assets/images/profile/",
+  projects: "assets/images/projects/",
+  certificates: "assets/images/certificates/"
+};
 
 // Turn a file name into a full image path (full paths and links are left as they are)
 const imagePath = (name, folder) => url(name.includes("/") ? name : folder + name);
 
-// Two-digit numbers like 01, 02
-const pad = n => String(n).padStart(2, "0");
+// Make text safe to put inside an HTML attribute
+const attr = text => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 // Pages shown in the header and footer
 const pages = [
-  { href: url("index.html"), label: "Index", id: "home" },
+  { href: url("index.html"), label: "Home", id: "home" },
   { href: url("html/about.html"), label: "About", id: "about" },
   { href: url("html/experience.html"), label: "Experience", id: "experience" },
-  { href: url("html/projects.html"), label: "Work", id: "projects" },
+  { href: url("html/projects.html"), label: "Projects", id: "projects" },
+  { href: url("html/certifications.html"), label: "Certifications", id: "certifications" },
   { href: url("html/resume.html"), label: "Resume", id: "resume" }
 ];
 
 // Simple line icons
 const iconPaths = {
-  arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+  server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+  spark: '<path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/>',
+  tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   out: '<path d="M7 17L17 7M8 7h9v9"/>',
-  up: '<path d="M12 20V4M6 10l6-6 6 6"/>',
+  up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-  download: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
-  print: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z"/>'
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  grad: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>'
 };
 const brandPaths = {
-  github: '<path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>'
+  github: '<path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>',
+  linkedin: '<path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/>'
 };
 
 // Return an icon as SVG markup
-function icon(name) {
-  if (brandPaths[name]) return `<svg class="i fill" viewBox="0 0 24 24" aria-hidden="true">${brandPaths[name]}</svg>`;
-  return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name] || ""}</svg>`;
+function icon(name, extra = "") {
+  if (brandPaths[name]) return `<svg class="i fill ${extra}" viewBox="0 0 24 24" aria-hidden="true">${brandPaths[name]}</svg>`;
+  return `<svg class="i ${extra}" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name] || ""}</svg>`;
 }
+
+// Pick an icon for each project category
+const categoryIcon = { Web: "code", IT: "server", AI: "spark" };
+
+// Current time in your timezone, like 14:05
+const localTime = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
 
 // Add the header and footer to every page
 function renderChrome() {
   const current = document.body.dataset.page;
-  const navLinks = pages.map((p, i) => `<a href="${p.href}" class="${p.id === current ? "active" : ""}"><sup>${pad(i + 1)}</sup>${p.label}</a>`).join("");
-  const [first, ...rest] = profile.name.split(" ");
+  const navLinks = pages.map(p => `<a href="${p.href}"${p.id === current ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("");
+  const brand = `<a href="${url("index.html")}" class="brand"><span class="brand-mark">${profile.initials}</span><span class="brand-text"><strong>${profile.name}</strong><span>${profile.title}</span></span></a>`;
 
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="${url("index.html")}" class="brand"><span class="brand-mark">${profile.initials}</span><span class="brand-name">${profile.name}</span></a>
-        <nav class="nav" id="nav">${navLinks}</nav>
-        <div class="tools">
-          <span class="clock mono" id="clock"></span>
-          <button class="theme-btn" id="themeBtn" aria-label="Switch light or dark mode">${icon("moon").replace('class="i"', 'class="i moon"')}${icon("sun").replace('class="i"', 'class="i sun"')}<span id="themeLabel"></span></button>
-          <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+        ${brand}
+        <nav class="nav" id="nav" aria-label="Main">${navLinks}<a class="nav-cta" href="#contact">Contact me</a></nav>
+        <div class="header-tools">
+          <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">${icon("moon", "moon")}${icon("sun", "sun")}</button>
+          <a class="btn btn-primary btn-small header-cta" href="#contact">Contact</a>
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
         </div>
       </div>
     </header>`);
 
   document.body.insertAdjacentHTML("beforeend", `
-    <footer class="site-footer">
+    <footer class="site-footer band-teal" id="contact">
       <div class="wrap">
-        <div class="grid footer-cta" id="contact">
-          <p class="label mono">§ Contact</p>
-          <h2 class="display">Have a role in mind?<br>Let's talk.</h2>
-          <a class="mail" href="mailto:${profile.email}">${profile.email} ${icon("out")}</a>
+        <div class="footer-cta">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Have a role in mind?<br>Let's talk.</h2>
+            <p>I'm open to full-time roles, internships and freelance work. I usually reply ${profile.responseTime}.</p>
+          </div>
+          <div class="mail-card">
+            <span class="mono" style="color:var(--mist)">Email</span>
+            <div class="mail-row"><strong id="mailText">${profile.email}</strong><button class="copy-btn" id="copyBtn">Copy</button></div>
+            <div class="actions">
+              <a class="btn btn-accent" href="mailto:${profile.email}">Send an email ${icon("arrow")}</a>
+              <a class="btn btn-ghost" href="${profile.linkedin}" target="_blank" rel="noopener">${icon("linkedin")} LinkedIn</a>
+            </div>
+          </div>
         </div>
-        <div class="grid footer-cols">
-          <div><h4>Sitemap</h4><ul>${pages.map(p => `<li><a href="${p.href}">${p.label}</a></li>`).join("")}</ul></div>
-          <div><h4>Elsewhere</h4><ul>
-            <li><a href="${profile.github}" target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li><a href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a href="mailto:${profile.email}">Email ↗</a></li>
+        <div class="footer-cols">
+          <div class="footer-brand">${brand}<p>${profile.summary}</p></div>
+          <div><h4>Pages</h4><ul>${pages.map(p => `<li><a href="${p.href}">${p.label}</a></li>`).join("")}</ul></div>
+          <div><h4>Connect</h4><ul>
+            <li><a href="${profile.github}" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:${profile.email}">Email</a></li>
           </ul></div>
-          <div><h4>Status</h4><p>${profile.available ? "Open to full-time roles, internships and freelance work." : "Not looking for new roles right now."}<br>Based in ${profile.location}.</p></div>
-          <div><h4>Colophon</h4><p>Set in Archivo and IBM Plex Mono. Hand-built with HTML, CSS and JavaScript.</p></div>
+          <div><h4>Status</h4><ul>
+            <li>${profile.available ? "Open to work" : "Not looking right now"}</li>
+            <li>${profile.location}</li>
+            <li>Local time <span data-clock></span></li>
+          </ul></div>
         </div>
-      </div>
-      <div class="wrap wordmark" aria-hidden="true"><span class="fit">${rest.join(" ") || first}<span>.</span></span></div>
-      <div class="wrap footer-bottom mono">
-        <span>© <span data-year></span> ${profile.name}</span>
-        <button id="toTop">Back to top ↑</button>
+        <div class="footer-bottom">
+          <span>© <span data-year></span> ${profile.name}. Built with HTML, CSS and JavaScript.</span>
+          <button id="toTop">Back to top ${icon("up")}</button>
+        </div>
       </div>
     </footer>`);
 
-  document.getElementById("toTop").addEventListener("click", () => scrollTo({ top: 0 }));
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+  document.getElementById("toTop").addEventListener("click", () => scrollTo({ top: 0 }));
 }
 
-// Make the big footer name fill the full width
-function fitWordmark() {
-  const box = document.querySelector(".wordmark");
-  const text = box && box.querySelector(".fit");
-  if (!text) return;
-  const fit = () => {
-    box.style.fontSize = "100px";
-    box.style.fontSize = (100 * box.clientWidth / text.offsetWidth) + "px";
-  };
-  fit();
-  document.fonts.ready.then(fit);
-  addEventListener("resize", fit);
+// Copy your email address with one click
+function setupCopy() {
+  const btn = document.getElementById("copyBtn");
+  btn.addEventListener("click", () => {
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1800); };
+    const fallback = () => getSelection().selectAllChildren(document.getElementById("mailText"));
+    if (navigator.clipboard) navigator.clipboard.writeText(profile.email).then(done, fallback);
+    else fallback();
+  });
 }
 
 // Light and dark mode switch
 function setupTheme() {
-  const btn = document.getElementById("themeBtn");
-  const label = document.getElementById("themeLabel");
   const html = document.documentElement;
-  const sync = () => label.textContent = html.dataset.theme === "dark" ? "Light" : "Dark";
-  const apply = theme => { html.dataset.theme = theme; localStorage.setItem("theme", theme); sync(); };
+  const btn = document.getElementById("themeBtn");
+  const apply = theme => {
+    html.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+  };
   btn.addEventListener("click", () => {
     const next = html.dataset.theme === "dark" ? "light" : "dark";
     if (document.startViewTransition && !reduceMotion) document.startViewTransition(() => apply(next));
     else apply(next);
   });
-  sync();
 }
 
-// Live local time in the header
-function startClock() {
-  const el = document.getElementById("clock");
-  const city = profile.timezone.split("/").pop().replace("_", " ");
-  const tick = () => {
-    const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
-    el.textContent = `${city} ${time}`;
-  };
+// Keep every clock on the page up to date
+function startClocks() {
+  const tick = () => document.querySelectorAll("[data-clock]").forEach(el => el.textContent = localTime());
   tick();
-  setInterval(tick, 15000);
+  setInterval(tick, 20000);
 }
 
-// Selected work list on the home page
-function renderIndexList() {
-  const list = document.getElementById("indexList");
-  if (!list) return;
-  list.innerHTML = projects.map((p, i) => ({ p, i })).filter(({ p }) => p.featured).map(({ p, i }) => `
-    <a class="index-row reveal" href="${url("html/projects.html")}#work-${i + 1}" ${p.image ? `data-img="${imagePath(p.image, projectFolder)}"` : ""}>
-      <span class="mono muted">${pad(i + 1)}</span>
-      <h3>${p.title}</h3>
-      <span class="mono muted cat-col">${p.category}</span>
-      <span class="mono muted tags-col">${p.tags.slice(0, 3).join(" / ")}</span>
-      <span class="mono muted year-col">${p.year || ""}</span>
-      <span class="arrow">${icon("arrow")}</span>
-    </a>`).join("");
-  setupPreview(list);
+// Fill the system status panel on the home page
+function renderStatus() {
+  const bars = document.getElementById("bars");
+  if (!bars) return;
+  bars.innerHTML = Array.from({ length: 60 }, (_, n) => `<i style="--n:${n}"></i>`).join("");
+  if (!profile.available) {
+    document.getElementById("statusTitle").innerHTML = `<span class="dot" style="background:var(--mist)"></span> Not taking new roles`;
+  }
 }
 
-// Screenshot that follows the cursor over the work list
-function setupPreview(list) {
-  if (!canHover || reduceMotion) return;
-  const box = document.createElement("div");
-  box.className = "preview";
-  box.innerHTML = "<img alt=''>";
-  document.body.appendChild(box);
-  const img = box.querySelector("img");
-  let x = 0, y = 0, cx = 0, cy = 0, running = false, shown = "";
-  const loop = () => {
-    cx += (x - cx) * 0.18;
-    cy += (y - cy) * 0.18;
-    box.style.transform = `translate(${cx + 24}px, ${cy - box.offsetHeight / 2}px)`;
-    if (running) requestAnimationFrame(loop);
-  };
-  list.addEventListener("mousemove", e => {
-    x = e.clientX; y = e.clientY;
-    const row = e.target.closest(".index-row");
-    const src = row && row.dataset.img;
-    if (src) {
-      if (shown !== src) { img.src = src; shown = src; }
-      if (!running) { cx = x; cy = y; running = true; loop(); }
-      box.classList.add("show");
-    } else box.classList.remove("show");
-  });
-  list.addEventListener("mouseleave", () => { box.classList.remove("show"); running = false; });
-}
-
-// Skill columns
-function renderCaps() {
-  const wrap = document.getElementById("caps");
-  if (!wrap) return;
-  wrap.innerHTML = skillGroups.map((g, i) => `
-    <div class="cap reveal ${/claude|ai/i.test(g.name) ? "highlight" : ""}">
-      <span class="mono muted num">${pad(i + 1)}</span>
-      <h3>${g.name}</h3>
-      <ul>${g.items.map(s => `<li>${s}</li>`).join("")}</ul>
-    </div>`).join("");
-}
-
-// Project card for the work page (the title placeholder shows if the screenshot is missing)
-function workCard(p, i) {
-  const shot = p.image ? `<img src="${imagePath(p.image, projectFolder)}" alt="${p.title} screenshot" loading="lazy" onerror="this.remove()">` : "";
-  const text = (p.title + " " + p.desc + " " + p.tags.join(" ") + " " + p.category).toLowerCase().replace(/"/g, "&quot;");
+// Project card
+function projectCard(p, i) {
+  const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" onerror="this.remove()">` : "";
+  const text = attr([p.title, p.desc, p.category, ...p.tags].join(" ").toLowerCase());
   return `
-    <article class="work reveal" id="work-${i + 1}" data-cat="${p.category}" data-text="${text}">
-      <figure class="shot"><div class="ph"><span class="mono muted">${p.category} / ${p.year || ""}</span><strong>${p.title}</strong></div>${shot}</figure>
-      <div class="work-meta mono"><span>No. ${pad(i + 1)}</span><span>${p.category} — ${p.year || ""}</span></div>
-      <h3>${p.title}</h3>
-      <p>${p.desc}</p>
-      <p class="tags mono">${p.tags.join(" / ")}</p>
-      <div class="links">
-        ${p.github ? `<a class="text-link" href="${p.github}" target="_blank" rel="noopener">Source code ${icon("out")}</a>` : ""}
-        ${p.live ? `<a class="text-link" href="${p.live}" target="_blank" rel="noopener">Live site ${icon("out")}</a>` : ""}
+    <article class="pcard reveal" id="project-${i + 1}" data-cat="${attr(p.category)}" data-text="${text}">
+      <div class="pcard-media">
+        <div class="ph"><span class="ph-icon">${icon(categoryIcon[p.category] || "tools")}</span><span class="mono">${p.category} project</span></div>
+        ${shot}
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-meta"><span class="pill">${p.category}</span><span class="mono muted">${p.year || ""}</span></div>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="chips">${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+        <div class="links">
+          ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener">${icon("github")} Source code</a>` : ""}
+          ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${icon("out")} Live site</a>` : ""}
+        </div>
       </div>
     </article>`;
 }
 
-// Work page with tabs and search
-function renderWorkPage() {
-  const grid = document.getElementById("workGrid");
-  if (!grid) return;
-  grid.innerHTML = projects.map(workCard).join("");
-  document.getElementById("workCount").textContent = pad(projects.length);
+// Certification card
+function certCard(c) {
+  const img = c.image ? `<img src="${imagePath(c.image, folders.certificates)}" alt="${attr(c.title)} certificate" loading="lazy" onerror="this.remove()">` : "";
+  return `
+    <article class="ccard reveal" data-status="${attr(c.status)}">
+      <div class="ccard-media"><span class="seal">${icon("award")}</span>${img}</div>
+      <div class="ccard-body">
+        <div class="pcard-meta"><span class="pill ${c.status === "Earned" ? "" : "pending"}">${c.status}</span><span class="mono muted">${c.date}</span></div>
+        <h3>${c.title}</h3>
+        <dl>
+          <dt>Issuer</dt><dd>${c.issuer}</dd>
+          ${c.credentialId ? `<dt>Credential</dt><dd class="mono">${c.credentialId}</dd>` : ""}
+        </dl>
+        <div class="chips">${c.skills.map(s => `<span class="chip">${s}</span>`).join("")}</div>
+        ${c.url ? `<div class="links"><a class="link-arrow" href="${c.url}" target="_blank" rel="noopener">Verify credential ${icon("out")}</a></div>` : ""}
+      </div>
+    </article>`;
+}
 
-  const tabs = document.getElementById("tabs");
+// Home page: featured projects and latest certifications
+function renderHome() {
+  const featured = document.getElementById("featured");
+  if (featured) featured.innerHTML = projects.map((p, i) => p.featured ? projectCard(p, i) : "").join("");
+  const certs = document.getElementById("certPreview");
+  if (certs) certs.innerHTML = certifications.slice(0, 3).map(certCard).join("");
+}
+
+// Skill cards
+function renderCaps() {
+  const box = document.getElementById("caps");
+  if (!box) return;
+  box.innerHTML = skillGroups.map(g => `
+    <div class="cap reveal ${g.featured ? "featured" : ""}">
+      <span class="icon-box">${icon(g.icon)}</span>
+      <h3>${g.name}</h3>
+      <div class="chips">${g.items.map(s => `<span class="chip">${s}</span>`).join("")}</div>
+    </div>`).join("");
+}
+
+// Filter buttons with counts, used on the projects and certifications pages
+function setupFilters(bar, items, key, values, onChange) {
+  const count = v => v === "All" ? items.length : items.filter(x => x[key] === v).length;
+  bar.innerHTML = ["All", ...values].map(v => `<button class="${v === "All" ? "active" : ""}" data-value="${attr(v)}" aria-pressed="${v === "All"}">${v}<span class="count">${count(v)}</span></button>`).join("");
+  bar.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    bar.querySelectorAll("button").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", b === btn); });
+    onChange(btn.dataset.value);
+  });
+}
+
+// Projects page with filters and search
+function renderProjectsPage() {
+  const grid = document.getElementById("projectGrid");
+  if (!grid) return;
+  grid.innerHTML = projects.map(projectCard).join("");
   const search = document.getElementById("search");
   const empty = document.getElementById("empty");
-  const cats = ["All", ...new Set(projects.map(p => p.category))];
-  const count = c => c === "All" ? projects.length : projects.filter(p => p.category === c).length;
   let active = "All";
-  tabs.innerHTML = cats.map(c => `<button class="${c === "All" ? "active" : ""}" data-cat="${c}">${c}<sup>${pad(count(c))}</sup></button>`).join("");
-
-  // Hide cards that don't match the tab or search text
   const apply = () => {
     const q = search.value.trim().toLowerCase();
     let shown = 0;
-    grid.querySelectorAll(".work").forEach(card => {
+    grid.querySelectorAll(".pcard").forEach(card => {
       const match = (active === "All" || card.dataset.cat === active) && card.dataset.text.includes(q);
       card.classList.toggle("hide", !match);
       if (match) { shown++; card.classList.add("in"); }
     });
     empty.classList.toggle("show", shown === 0);
   };
-  tabs.addEventListener("click", e => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    active = btn.dataset.cat;
-    tabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
-    apply();
-  });
+  setupFilters(document.getElementById("filters"), projects, "category", [...new Set(projects.map(p => p.category))], v => { active = v; apply(); });
   search.addEventListener("input", apply);
 }
 
-// Experience page rows
+// Certifications page with status filters
+function renderCertsPage() {
+  const grid = document.getElementById("certGrid");
+  if (!grid) return;
+  grid.innerHTML = certifications.map(certCard).join("");
+  setupFilters(document.getElementById("certFilters"), certifications, "status", [...new Set(certifications.map(c => c.status))], v => {
+    grid.querySelectorAll(".ccard").forEach(card => {
+      const match = v === "All" || card.dataset.status === v;
+      card.classList.toggle("hide", !match);
+      if (match) card.classList.add("in");
+    });
+  });
+}
+
+// Experience page timelines
 function renderExperience() {
   const work = document.getElementById("workList");
   if (!work) return;
-  const row = e => `
-    <div class="grid xp-row reveal">
-      <span class="xp-date mono">${e.date}</span>
-      <div class="xp-role"><h3>${e.title}</h3><p>${e.org}${e.place ? ", " + e.place : ""}</p></div>
-      ${e.points.length ? `<ul class="xp-points">${e.points.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
+  const item = e => `
+    <div class="tl-item reveal">
+      <div class="tl-head"><h3>${e.title}</h3><span class="pill">${e.date}</span></div>
+      <p class="tl-org">${e.org}${e.place ? " · " + e.place : ""}</p>
+      ${e.points.length ? `<ul>${e.points.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
     </div>`;
-  work.innerHTML = experience.filter(e => e.type === "work").map(row).join("");
-  document.getElementById("eduList").innerHTML = experience.filter(e => e.type === "education").map(row).join("");
-  document.getElementById("certList").innerHTML = experience.filter(e => e.type === "cert").map(e => `
-    <div class="grid xp-row reveal">
-      <span class="xp-date mono">${e.date}</span>
-      <div class="xp-role"><h3>${e.title}</h3></div>
-      <p class="xp-points muted">${e.org}</p>
-    </div>`).join("");
+  work.innerHTML = experience.filter(e => e.type === "work").map(item).join("");
+  document.getElementById("eduList").innerHTML = experience.filter(e => e.type === "education").map(item).join("");
 }
 
 // Resume built from the same data
@@ -281,19 +306,14 @@ function renderResume() {
   paper.innerHTML = `
     <header>
       <div><h1>${profile.name}</h1><p class="r-title">${profile.title}</p></div>
-      <div class="r-contact mono">
-        <a href="mailto:${profile.email}">${profile.email}</a><br>
-        ${profile.phone ? profile.phone + "<br>" : ""}
-        ${profile.location}<br>
-        <a href="${profile.github}">${profile.github.replace("https://", "")}</a>
-      </div>
+      <div class="r-contact">${profile.email}<br>${profile.phone ? profile.phone + "<br>" : ""}${profile.location}<br>${profile.github.replace("https://", "")}</div>
     </header>
     <section><h2>Profile</h2><p>${profile.summary}</p></section>
     <section><h2>Experience</h2><div>${experience.filter(e => e.type === "work").map(entry).join("")}</div></section>
     <section><h2>Education</h2><div>${experience.filter(e => e.type === "education").map(entry).join("")}</div></section>
     <section><h2>Skills</h2><div class="r-skills">${skillGroups.map(g => `<div><strong>${g.name}</strong><p>${g.items.join(", ")}</p></div>`).join("")}</div></section>
-    <section><h2>Projects</h2><div>${projects.filter(p => p.featured).map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${p.tags.join(" / ")}</span></div><p>${p.desc}</p></div>`).join("")}</div></section>
-    <section><h2>Certifications</h2><ul>${experience.filter(e => e.type === "cert").map(e => `<li><strong>${e.title}</strong>, ${e.org} (${e.date})</li>`).join("")}</ul></section>`;
+    <section><h2>Projects</h2><div>${projects.filter(p => p.featured).map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${p.tags.join(" · ")}</span></div><p>${p.desc}</p></div>`).join("")}</div></section>
+    <section><h2>Certifications</h2><ul>${certifications.map(c => `<li><strong>${c.title}</strong>, ${c.issuer} (${c.status === "Earned" ? c.date : c.status.toLowerCase()})</li>`).join("")}</ul></section>`;
 
   document.getElementById("printBtn").addEventListener("click", () => print());
   // Hide the download button on the live site until resume.pdf is uploaded
@@ -301,31 +321,31 @@ function renderResume() {
   if (dl && location.protocol.startsWith("http")) fetch(dl.href, { method: "HEAD" }).then(r => { if (!r.ok) dl.remove(); }).catch(() => {});
 }
 
-// Put your profile photo in the portrait frames (the placeholder stays if the photo is missing)
+// Put your photo in the portrait frames (your initials stay if the photo is missing)
 function renderPortraits() {
   if (!profile.photo) return;
   document.querySelectorAll(".portrait").forEach(box => {
-    box.insertAdjacentHTML("beforeend", `<img src="${imagePath(profile.photo, profileFolder)}" alt="${profile.name}" onerror="this.remove()">`);
+    box.insertAdjacentHTML("beforeend", `<img src="${imagePath(profile.photo, folders.profile)}" alt="${attr(profile.name)}" onerror="this.remove()">`);
   });
 }
 
-// Open project screenshots full size when clicked
+// Open screenshots and certificates full size when clicked
 function setupLightbox() {
   document.body.insertAdjacentHTML("beforeend", `
-    <div class="lightbox" id="lightbox">
-      <figure><img alt=""><figcaption class="mono muted"></figcaption></figure>
-      <button class="lb-close">Close ✕</button>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button class="lb-close" aria-label="Close">✕</button>
     </div>`);
   const box = document.getElementById("lightbox");
   const img = box.querySelector("img");
   const caption = box.querySelector("figcaption");
   const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
   document.addEventListener("click", e => {
-    const shot = e.target.closest(".shot img");
+    const shot = e.target.closest(".pcard-media img, .ccard-media img");
     if (shot) {
       img.src = shot.src;
       img.alt = shot.alt;
-      caption.textContent = shot.closest(".work").querySelector("h3").textContent;
+      caption.textContent = shot.closest("article").querySelector("h3").textContent;
       box.classList.add("open");
       document.body.style.overflow = "hidden";
     } else if (box.classList.contains("open") && !e.target.closest("figure img")) close();
@@ -333,7 +353,7 @@ function setupLightbox() {
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
 
-// Fade things in and draw section lines as they scroll into view
+// Slide sections up as they scroll into view
 function setupReveal() {
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -341,26 +361,31 @@ function setupReveal() {
       entry.target.classList.add("in");
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll(".reveal, .section-head").forEach(el => io.observe(el));
+  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 
-// Slide in the big headline once fonts are ready
+// Start the hero animation once fonts are ready
 function playIntro() {
   const done = () => document.documentElement.classList.add("loaded");
   document.fonts.ready.then(done);
-  setTimeout(done, 800);
+  setTimeout(done, 900);
 }
 
 // Mobile menu
 function setupMenu() {
   const btn = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
-  btn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    btn.textContent = open ? "Close" : "Menu";
+  const set = open => {
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
     btn.setAttribute("aria-expanded", open);
-  });
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+  nav.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  matchMedia("(min-width: 921px)").addEventListener("change", e => { if (e.matches) set(false); });
 }
 
 // Fade out before moving to another page
@@ -369,11 +394,10 @@ function setupPageTransitions() {
   document.addEventListener("click", e => {
     const a = e.target.closest("a[href]");
     if (!a || a.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const href = a.getAttribute("href");
-    if (!/\.html(#.*)?$/.test(href) || (a.pathname === location.pathname && a.hash)) return;
+    if (!/\.html(#.*)?$/.test(a.getAttribute("href")) || (a.pathname === location.pathname && a.hash)) return;
     e.preventDefault();
     document.body.classList.add("leaving");
-    setTimeout(() => location.href = a.href, 200);
+    setTimeout(() => location.href = a.href, 180);
   });
   addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 }
@@ -381,18 +405,20 @@ function setupPageTransitions() {
 // Start everything once the page loads
 document.addEventListener("DOMContentLoaded", () => {
   renderChrome();
-  renderIndexList();
+  renderStatus();
+  renderHome();
   renderCaps();
-  renderWorkPage();
+  renderProjectsPage();
+  renderCertsPage();
   renderExperience();
   renderResume();
   renderPortraits();
   setupLightbox();
   setupTheme();
-  startClock();
-  fitWordmark();
-  setupReveal();
+  setupCopy();
+  startClocks();
   setupMenu();
+  setupReveal();
   setupPageTransitions();
   playIntro();
 });

@@ -3,6 +3,7 @@
 // Your basic info
 const profile = {
   name: "Luis Madlangbayan",
+  firstName: "Luis",
   initials: "LM",
   title: "IT Professional & Web Developer",
   email: "your.email@example.com",
@@ -12,19 +13,20 @@ const profile = {
   github: "https://github.com/Luis032305",
   linkedin: "https://www.linkedin.com/",
   available: true,
+  responseTime: "within 24 hours",
   photo: "photo.jpg", // your photo's file name inside assets/images/profile
   summary: "IT professional with hands-on experience in technical support, networking and web development. I build reliable systems and clean web apps, and I use AI tools like Claude to work faster while keeping quality high."
 };
 
-// Skill groups shown on the Home, About and Resume pages
+// Skill groups shown on the Home, About and Resume pages (icon: server, code, spark or tools)
 const skillGroups = [
-  { name: "IT & Systems", items: ["Hardware troubleshooting", "Windows & Linux administration", "Networking (TCP/IP, LAN, VLANs)", "Help desk & ticketing", "Cybersecurity basics"] },
-  { name: "Web Development", items: ["HTML & CSS", "JavaScript", "PHP & MySQL", "React", "Responsive design"] },
-  { name: "AI & Claude", items: ["Claude Code (AI pair programming)", "Prompt engineering", "AI-assisted debugging", "Claude API integration", "Writing docs with AI"] },
-  { name: "Tools & Ways of Working", items: ["Git & GitHub", "Python & PowerShell scripting", "Clear documentation", "Communication", "Teamwork"] }
+  { name: "IT & Systems", icon: "server", items: ["Hardware troubleshooting", "Windows & Linux admin", "Networking (TCP/IP, VLANs)", "Help desk & ticketing", "Cybersecurity basics"] },
+  { name: "Web Development", icon: "code", items: ["HTML & CSS", "JavaScript", "PHP & MySQL", "React", "Responsive design"] },
+  { name: "AI & Claude", icon: "spark", featured: true, items: ["Claude Code", "Prompt engineering", "AI-assisted debugging", "Claude API", "Docs written with AI"] },
+  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "Python & PowerShell", "Documentation", "Communication", "Teamwork"] }
 ];
 
-// Work, education and certifications (type is "work", "education" or "cert")
+// Work and education (type is "work" or "education")
 const experience = [
   {
     type: "work", date: "2025 – Present", title: "IT Intern / Junior IT Role", org: "Company Name", place: "City",
@@ -47,9 +49,26 @@ const experience = [
       "Coursework: programming, networking, databases, systems analysis and design.",
       "Capstone: add your capstone project here."
     ]
+  }
+];
+
+// Certifications (status is "Earned" or "In progress", image is the file name inside assets/images/certificates)
+const certifications = [
+  {
+    title: "Certification Name", issuer: "Issuer (e.g. Cisco, CompTIA, Google)", date: "2025", status: "Earned",
+    credentialId: "ABC-123456", url: "", image: "",
+    skills: ["Networking", "Troubleshooting"]
   },
-  { type: "cert", date: "2025", title: "Certification Name", org: "Issuer (e.g. Cisco, CompTIA, Google)", points: [] },
-  { type: "cert", date: "2025", title: "AI Fluency / Claude Course", org: "Anthropic Academy", points: [] }
+  {
+    title: "AI Fluency / Claude Course", issuer: "Anthropic Academy", date: "2025", status: "Earned",
+    credentialId: "", url: "", image: "",
+    skills: ["Claude", "Prompt engineering"]
+  },
+  {
+    title: "Next Certification", issuer: "Issuer", date: "Expected 2026", status: "In progress",
+    credentialId: "", url: "", image: "",
+    skills: ["Add the skills it covers"]
+  }
 ];
 
 // Projects (featured ones show on the home page, image is the screenshot's file name inside assets/images/projects)
@@ -71,7 +90,7 @@ const projects = [
     tags: ["Claude API", "Python", "Prompt Design"], image: "", github: "", live: ""
   },
   {
-    title: "Office Network Setup", category: "IT", year: "2024", featured: true,
+    title: "Office Network Setup", category: "IT", year: "2024",
     desc: "Sample project: replace with your own. Planned and configured a small office LAN with VLANs, DHCP and a shared printer.",
     tags: ["Cisco Packet Tracer", "Networking"], image: "", github: "", live: ""
   },

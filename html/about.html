@@ -2,88 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>About · Luis Madlangbayan</title>
   <meta name="description" content="About Luis Madlangbayan: background, skills and how he works.">
-  <!-- Apply the saved or system theme before the page draws -->
-  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <meta name="theme-color" content="#2b6777">
+  <!-- Use the saved theme, or follow the device setting -->
+  <script>(function () { var t; try { t = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.classList.add("js"); })();</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/data.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 <body data-page="about" data-root="../">
-  <main class="wrap">
+  <main>
     <!-- Page title -->
-    <section class="page-hero">
-      <div class="meta-row mono">
-        <span><a href="../index.html">Index</a>&nbsp;/&nbsp;About</span>
-        <span>Page 02 of 05</span>
-        <span>IT Professional &amp; Web Developer</span>
-        <span><i class="status-dot"></i> Available for work</span>
-      </div>
-      <h1 class="page-title display"><span class="line"><span>About me<span class="accent">.</span></span></span></h1>
-      <div class="grid page-lead reveal">
-        <p>An IT professional, a web developer, and a calm person to have around when something breaks.</p>
+    <section class="band-teal page-head">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html">Home</a><span>/</span><span>About</span></p>
+        <h1>About me</h1>
+        <p>An IT professional and web developer who stays calm when something breaks and explains the fix in plain language.</p>
       </div>
     </section>
 
-    <!-- Bio and quick facts -->
-    <section class="section">
-      <div class="grid section-head">
-        <p class="label mono">§ 01 — Background</p>
-        <h2 class="display">Fixing things, building things.</h2>
-      </div>
-      <div class="grid">
-        <aside class="about-side reveal">
+    <!-- Photo, quick facts and story -->
+    <section class="band">
+      <div class="wrap about-grid">
+        <aside class="profile-card reveal">
           <!-- Your photo from assets/images/profile shows here automatically -->
-          <figure>
-            <div class="portrait"><span class="initials display">LM</span></div>
-            <figcaption class="mono"><span>Fig. 01</span><span>Luis Madlangbayan</span></figcaption>
-          </figure>
-          <dl class="facts">
-            <div><dt>Location</dt><dd>Philippines</dd></div>
-            <div><dt>Education</dt><dd>BS Information Technology</dd></div>
-            <div><dt>Focus</dt><dd>IT support, networks, web</dd></div>
-            <div><dt>Status</dt><dd class="accent">Available for hire</dd></div>
-          </dl>
+          <div class="portrait"><span>LM</span></div>
+          <ul class="facts">
+            <li><span>Location</span><strong>Philippines</strong></li>
+            <li><span>Education</span><strong>BS Information Technology</strong></li>
+            <li><span>Focus</span><strong>IT support, networks, web</strong></li>
+            <li><span>Status</span><strong style="color:var(--accent-text)">Available for hire</strong></li>
+          </ul>
         </aside>
-        <div class="about-main reveal">
-          <p class="big">I enjoy the whole picture of IT: setting up and troubleshooting systems, building web applications, and automating the boring parts so teams can focus on the work that matters.</p>
-          <p>I learn fast and I write down what I learn. When something breaks, I stay calm, find the root cause and make sure it doesn't happen again. People I've worked with can count on me to explain problems in plain language.</p>
+        <div class="about-text reveal">
+          <p class="eyebrow">My story</p>
+          <p class="lead">I enjoy the whole picture of IT: setting up and fixing systems, building web applications, and automating the boring parts so teams can focus on work that matters.</p>
+          <p>I learn fast and I write down what I learn. When something breaks, I find the root cause and make sure it doesn't happen again. People I've worked with can count on me to explain problems clearly.</p>
           <p>I also use AI tools like Claude every day for code reviews, debugging, documentation and quick prototypes. I know how to get good results from AI, and I know when to double-check them.</p>
           <p>Right now I'm looking for a team where I can contribute from day one and keep growing.</p>
-          <div class="actions" style="margin-top:36px">
-            <a class="btn btn-solid" href="resume.html">Read resume <svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-line" href="experience.html">Experience</a>
+          <div class="actions" style="margin-top:30px">
+            <a class="btn btn-primary" href="resume.html">Read my resume <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-outline" href="experience.html">See experience</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Skills -->
-    <section class="section">
-      <div class="grid section-head">
-        <p class="label mono">§ 02 — Capabilities</p>
-        <h2 class="display">What I bring to a team.</h2>
+    <section class="band band-soft">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2>What I bring to your team</h2>
+          </div>
+        </div>
+        <div class="caps" id="caps"></div>
       </div>
-      <div class="caps" id="caps"></div>
     </section>
 
     <!-- How I work -->
-    <section class="section">
-      <div class="grid section-head">
-        <p class="label mono">§ 03 — Principles</p>
-        <h2 class="display">How I work.</h2>
-      </div>
-      <div class="principles">
-        <div class="principle reveal"><span class="mono accent">01</span><h3>Learn fast</h3><p>I pick up new tools and systems quickly, and I'm not afraid to ask good questions.</p></div>
-        <div class="principle reveal"><span class="mono accent">02</span><h3>Explain clearly</h3><p>I describe technical problems in plain language so everyone stays on the same page.</p></div>
-        <div class="principle reveal"><span class="mono accent">03</span><h3>Check the details</h3><p>I test my work, document my fixes and care about getting things right the first time.</p></div>
-        <div class="principle reveal"><span class="mono accent">04</span><h3>Work as a team</h3><p>I share what I know, help where I can and take feedback well.</p></div>
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">How I work</p>
+            <h2>What you can expect from me</h2>
+          </div>
+        </div>
+        <div class="values">
+          <div class="value reveal"><span class="icon-box"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h3>I learn fast</h3><p>I pick up new tools and systems quickly, and I ask good questions early.</p></div>
+          <div class="value reveal"><span class="icon-box"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>I explain clearly</h3><p>I describe technical problems in plain language so everyone stays on the same page.</p></div>
+          <div class="value reveal"><span class="icon-box"><svg class="i" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><h3>I check the details</h3><p>I test my work and document my fixes so they hold up later.</p></div>
+          <div class="value reveal"><span class="icon-box"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg></span><h3>I work as a team</h3><p>I share what I know, help where I can and take feedback well.</p></div>
+        </div>
       </div>
     </section>
   </main>

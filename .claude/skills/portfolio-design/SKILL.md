@@ -1,0 +1,73 @@
+---
+name: portfolio-design
+description: Design system and rules for Luis Madlangbayan's portfolio site. Use before adding or changing any page, section, component, colour or animation in this repo, so new work matches the existing teal design in both light and dark mode and works on phones.
+---
+
+# Portfolio design system
+
+Read this before changing anything visual. New work should look like it was always part of the site.
+
+## Files
+
+- `js/data.js`: all content (profile, skills, experience, certifications, projects). Add content here, not in HTML.
+- `js/script.js`: builds the header, footer, cards and timelines from `data.js`. Shared header and footer live in `renderChrome()`.
+- `css/style.css`: every style. Colour tokens are at the top.
+- `index.html` is the home page. All other pages live in `html/` and set `data-root="../"` on `<body>`.
+- Images go in `assets/images/profile`, `assets/images/projects` and `assets/images/certificates`.
+
+## Colour
+
+The palette is fixed. Never add a new hue.
+
+| Token | Light | Role |
+|---|---|---|
+| `--teal` / `--band` | #2b6777 | Hero, page headers, footer, featured card |
+| `--soft` | #c8d8e4 | Alternate section band, image placeholders |
+| `--surface` | #ffffff | Cards, header, white section band |
+| `--bg` | #f2f2f2 | Page background |
+| `--sea` / `--accent` | #52ab98 | Buttons on teal, pills, highlights, status dots |
+
+Rules:
+- Use tokens only (`var(--ink)`, `var(--surface)` and so on). Never write a hex colour inside a component rule.
+- Every token is defined three times: bare `:root` (light), the `prefers-color-scheme: dark` block and `:root[data-theme="dark"]`. When you add a token, add it to all three.
+- Text on `--sea` buttons is dark (`#0f2a30`), never white, because white fails contrast.
+- On teal bands, highlight words with the sea underline (`.mark`), not sea-coloured text, which fails contrast.
+- No gradients for decoration. No glow, no blurred blobs, no glass effects.
+
+## Type
+
+- Headings: `--display` (Funnel Display), weight 600, `text-wrap: balance`.
+- Body: `--sans` (Funnel Sans).
+- Small labels, dates, IDs: `--mono` (IBM Plex Mono), used sparingly.
+- Section openers use `.eyebrow` (small mono caps label) above an `h2`.
+
+## Layout
+
+- Pages are stacks of full-width bands: `.band-teal`, `.band` (page grey), `.band-soft` (mist), `.band-surface` (white). Alternate them so neighbouring sections differ.
+- Content sits in `.wrap` (max 1200px).
+- Cards are white with a 1px `--line` border and 18px radius. They lift 4px on hover. Use `.pcard` for projects and `.ccard` for certifications.
+- Use flex or grid with `gap` for spacing, not margins between siblings.
+- Only use numbered markers (01, 02) when the order really matters.
+
+## Motion
+
+- One signature moment per page at most: the sea underline drawing under "running" and the uptime bars on the home page.
+- `.reveal` slides content up 18px as it scrolls in. Content stays readable before it moves (opacity never starts at 0).
+- Everything must respect `prefers-reduced-motion`.
+
+## Mobile
+
+- Test every change at 390px wide. Nothing may scroll sideways.
+- Under 920px the nav becomes a full-screen menu (`.menu-btn`). Under 600px every grid becomes one column.
+- Tap targets are at least 40px tall.
+- Give grid and flex children that hold text `min-width: 0`.
+
+## Avoid
+
+These make the site look AI-generated: emoji as icons, gradient text, purple-blue gradients, glowing or blurred backgrounds, skill percentage bars, fake terminal windows, "Hi, I'm..." headings, counters like "100% willing to learn", the same heavy shadow on every block, and centring everything.
+
+## Code style
+
+- Plain HTML, CSS and JavaScript. No frameworks or build step.
+- Keep comments to one short line.
+- Check `node --check js/script.js` after editing scripts.
