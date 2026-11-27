@@ -3,36 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects | Luis Madlangbayan</title>
-  <meta name="description" content="Web, IT and AI projects built by Luis Madlangbayan.">
+  <title>Work · Luis Madlangbayan</title>
+  <meta name="description" content="Web, IT and AI projects by Luis Madlangbayan.">
+  <!-- Apply the saved or system theme before the page draws -->
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/data.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 <body data-page="projects" data-root="../">
-  <main>
+  <main class="wrap">
     <!-- Page title -->
     <section class="page-hero">
-      <p class="crumbs reveal"><a href="../index.html">home</a> / projects</p>
-      <h1 class="reveal">Things I've <span class="gradient-text">built</span></h1>
-      <p class="reveal">Web apps, IT setups and AI experiments. Filter by type or search by technology.</p>
+      <div class="meta-row mono">
+        <span><a href="../index.html">Index</a>&nbsp;/&nbsp;Work</span>
+        <span>Page 04 of 05</span>
+        <span>IT Professional &amp; Web Developer</span>
+        <span><i class="status-dot"></i> Available for work</span>
+      </div>
+      <h1 class="page-title display"><span class="line"><span>Work<span class="accent">.</span><sup id="workCount"></sup></span></span></h1>
+      <div class="grid page-lead reveal">
+        <p>Web apps, IT setups and AI experiments. Filter by type or search by technology.</p>
+      </div>
     </section>
 
-    <section class="section" style="padding-top:40px">
-      <!-- Filters and search -->
-      <div class="toolbar reveal">
-        <div class="filters" id="filters"></div>
+    <!-- Project list -->
+    <section class="section" style="padding-top:96px">
+      <div class="toolbar">
+        <div class="tabs" id="tabs"></div>
         <label class="search">
-          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <input type="search" id="search" placeholder="Search e.g. PHP, network..." aria-label="Search projects">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="Search, e.g. PHP or network" aria-label="Search projects">
         </label>
       </div>
-      <div class="projects-grid" id="projectsGrid"></div>
-      <p class="empty" id="empty">No projects match that search yet.</p>
+      <div class="work-grid" id="workGrid"></div>
+      <p class="empty mono" id="empty">No projects match that search.</p>
     </section>
   </main>
 </body>

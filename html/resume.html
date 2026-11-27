@@ -3,35 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resume | Luis Madlangbayan</title>
+  <title>Resume · Luis Madlangbayan</title>
   <meta name="description" content="Resume of Luis Madlangbayan, IT professional and web developer.">
+  <!-- Apply the saved or system theme before the page draws -->
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/data.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 <body data-page="resume" data-root="../">
-  <main>
+  <main class="wrap">
     <!-- Page title with download buttons -->
     <section class="page-hero">
-      <p class="crumbs reveal"><a href="../index.html">home</a> / resume</p>
-      <h1 class="reveal">My <span class="gradient-text">resume</span></h1>
-      <p class="reveal">Everything on one page. Download the PDF or print this page to save your own copy.</p>
-      <div class="resume-actions reveal">
-        <a href="../assets/resume.pdf" class="btn btn-primary magnetic" download>
-          <svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download PDF
-        </a>
-        <button class="btn btn-ghost magnetic" id="printBtn">
-          <svg class="i" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> Print / Save as PDF
-        </button>
+      <div class="meta-row mono">
+        <span><a href="../index.html">Index</a>&nbsp;/&nbsp;Resume</span>
+        <span>Page 05 of 05</span>
+        <span>IT Professional &amp; Web Developer</span>
+        <span><i class="status-dot"></i> Available for work</span>
+      </div>
+      <h1 class="page-title display"><span class="line"><span>Resume<span class="accent">.</span></span></span></h1>
+      <div class="grid page-lead reveal">
+        <p>Everything on one page. Download the PDF, or print this page to save your own copy.
+          <span class="actions" style="margin-top:28px">
+            <a class="btn btn-solid" href="../assets/resume.pdf" download>Download PDF <svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></a>
+            <button class="btn btn-line" id="printBtn">Print / Save as PDF</button>
+          </span>
+        </p>
       </div>
     </section>
 
-    <!-- Resume built from data.js -->
-    <section class="section" style="padding-top:40px">
+    <!-- Resume built from js/data.js -->
+    <section class="section" style="padding-top:96px">
       <article class="paper reveal" id="paper"></article>
     </section>
   </main>
