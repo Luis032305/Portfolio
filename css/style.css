@@ -163,6 +163,9 @@ body::before {
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-text); }
 .link-arrow svg { transition: transform .3s var(--ease); }
 .link-arrow:hover svg { transform: translateX(4px); }
+/* Text links are always underlined so they read as clickable */
+.link-arrow, .pcard .links a, .crumbs a, .footer-cols a:not(.brand), #toTop { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.link-arrow:hover, .pcard .links a:hover, .crumbs a:hover, .footer-cols a:not(.brand):hover, #toTop:hover { text-decoration-thickness: 2px; }
 
 /* Small rounded labels */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -247,7 +250,6 @@ body::before {
 .tl-org strong { font-weight: 600; color: var(--ink-2); }
 .pcard .links { display: flex; gap: 18px; margin-top: auto; padding-top: 8px; }
 .pcard .links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .92rem; color: var(--accent-text); }
-.pcard .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Capability cards */
 .caps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
