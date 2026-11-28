@@ -501,6 +501,7 @@ body::before {
   .hero { padding-block: 44px 64px; }
   .page-head { padding-block: 40px 48px; }
   .brand-text span { display: none; }
+  .site-header .brand-text strong { white-space: normal; text-wrap: balance; font-size: .98rem; }
   .header-inner { height: 64px; gap: 10px; }
   .nav { inset: 64px 0 0; }
   .bento, .caps, .values, .footer-cols, .paper .r-skills { grid-template-columns: minmax(0, 1fr); }

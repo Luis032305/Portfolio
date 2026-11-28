@@ -2,7 +2,7 @@
 
 // Your basic info
 const profile = {
-  name: "Luis Madlangbayan",
+  name: "Luis Adrian C. Madlangbayan",
   fullName: "Luis Adrian C. Madlangbayan",
   initials: "LM",
   title: "Aspiring Software Engineer",
