@@ -102,7 +102,7 @@ const projects = [
   {
     title: "Kasavia", category: "Web", year: "2026",
     desc: "A mobile app and web admin for the history and heritage of the First District of Cavite: Cavite City, Kawit, Noveleta and Rosario. It has a heritage map, a timeline, a gallery, word and picture puzzle games, badges and a leaderboard. Built for 4 LGU tourism offices as clients and reviewed by the NHCP. Group capstone project where I designed the system architecture, built the Laravel backend and role-based web admin, and worked on the Flutter mobile app.",
-    languages: ["PHP", "Dart", "JavaScript", "HTML", "CSS", "SQL"], tags: ["Laravel", "Flutter", "Supabase (PostgreSQL)", "REST API"], image: "", github: "", live: ""
+    languages: ["PHP", "Dart", "JavaScript", "HTML", "CSS", "SQL"], tags: ["Laravel", "Flutter", "Supabase (PostgreSQL)", "REST API"], image: "kasavia.jpg", github: "", live: ""
   },
   {
     title: "Personal Portfolio", category: "Web", year: "2026", featured: true,
