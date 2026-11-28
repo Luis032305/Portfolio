@@ -243,6 +243,13 @@ body::before {
 .pcard h3 { font-size: 1.28rem; }
 .pcard p { color: var(--ink-2); font-size: .96rem; }
 .pcard .chips { margin-top: 4px; }
+.pcard-more { display: flex; flex-direction: column; gap: 10px; }
+.pcard.clip .pcard-more { overflow: hidden; }
+.pcard.clip:not(.open) .pcard-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+.more-btn { align-self: flex-start; font-size: .92rem; }
+.more-btn svg { transition: transform .3s var(--ease); }
+.more-btn:hover svg { transform: none; }
+.pcard.open .more-btn svg { transform: rotate(180deg); }
 /* Languages and tools rows on project cards */
 .tech-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: start; gap: 10px; margin-top: 4px; }
 .tech-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 6px; }

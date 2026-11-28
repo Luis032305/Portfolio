@@ -47,6 +47,7 @@ const iconPaths = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   out: '<path d="M7 17L17 7M8 7h9v9"/>',
   up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
@@ -223,12 +224,12 @@ function projectCard(p, i) {
       <div class="pcard-body">
         <div class="pcard-meta"><span class="pill">${p.category}</span><span class="mono muted">${p.year || ""}</span></div>
         <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        ${techRows(p)}
-        <div class="links">
+        <div class="pcard-more"><p>${p.desc}</p>${techRows(p)}</div>
+        <button class="link-arrow more-btn" aria-expanded="false" hidden><span>Read more</span> ${icon("down")}</button>
+        ${p.github || p.live ? `<div class="links">
           ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener">${icon("github")} Source code</a>` : ""}
           ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${icon("out")} Live site</a>` : ""}
-        </div>
+        </div>` : ""}
       </div>
     </article>`;
 }
@@ -321,12 +322,75 @@ function renderProjectsPage() {
     const q = search.value.trim().toLowerCase();
     const shown = await swapCards([...grid.querySelectorAll(".pcard")], card => (active === "All" || card.dataset.cat === active) && card.dataset.text.includes(q), all);
     if (shown === null) return;
+    fitCards(grid);
     const wasEmpty = empty.classList.contains("show");
     empty.classList.toggle("show", shown === 0);
     if (shown === 0 && !wasEmpty) play(empty, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 360 });
   };
   setupFilters(document.getElementById("filters"), projects, "category", [...new Set(projects.map(p => p.category))], v => { active = v; apply(true); });
   search.addEventListener("input", () => apply(false));
+  setupReadMore(grid);
+}
+
+// In each row, cut the tallest card down to its neighbours' height so no card has empty space
+function fitCards(grid) {
+  const cards = [...grid.querySelectorAll(".pcard")];
+  cards.forEach(c => {
+    c.classList.remove("clip", "open");
+    c.style.height = c.style.alignSelf = "";
+    c.querySelector(".pcard-more").style.maxHeight = "";
+    const btn = c.querySelector(".more-btn");
+    btn.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.firstElementChild.textContent = "Read more";
+  });
+  // Measure each card's natural height, then group the cards by row
+  grid.style.alignItems = "start";
+  const rows = new Map();
+  cards.filter(c => !c.classList.contains("hide")).forEach(c => {
+    const top = Math.round(c.offsetTop);
+    rows.set(top, [...(rows.get(top) || []), { c, h: c.offsetHeight }]);
+  });
+  grid.style.alignItems = "";
+  rows.forEach(row => {
+    if (row.length < 2) return;
+    row.sort((a, b) => b.h - a.h);
+    const extra = row[0].h - row[1].h;
+    if (extra < 60) return;
+    const card = row[0].c, more = card.querySelector(".pcard-more"), btn = card.querySelector(".more-btn");
+    btn.hidden = false;
+    const max = more.offsetHeight - extra - btn.offsetHeight - 10;
+    if (max < 120) { btn.hidden = true; return; }
+    more.style.maxHeight = max + "px";
+    card.classList.add("clip");
+  });
+}
+
+// Read more drops the cut card down to its full height; the rest of its row keeps its size
+function setupReadMore(grid) {
+  fitCards(grid);
+  document.fonts?.ready.then(() => fitCards(grid));
+  let width = innerWidth, timer;
+  addEventListener("resize", () => {
+    if (innerWidth === width) return;
+    width = innerWidth; clearTimeout(timer); timer = setTimeout(() => fitCards(grid), 150);
+  });
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest(".more-btn");
+    if (!btn) return;
+    const card = btn.closest(".pcard"), more = card.querySelector(".pcard-more");
+    const opening = !card.classList.contains("open");
+    const row = [...grid.querySelectorAll(".pcard:not(.hide)")].filter(c => c !== card && Math.round(c.offsetTop) === Math.round(card.offsetTop));
+    const from = more.offsetHeight;
+    if (opening) row.forEach(c => { c.style.height = c.offsetHeight + "px"; c.style.alignSelf = "start"; });
+    if (opening) more.dataset.max = more.style.maxHeight;
+    card.classList.toggle("open", opening);
+    more.style.maxHeight = opening ? "none" : more.dataset.max;
+    const to = more.offsetHeight;
+    btn.setAttribute("aria-expanded", opening);
+    btn.firstElementChild.textContent = opening ? "Show less" : "Read more";
+    const done = () => { if (!opening) row.forEach(c => c.style.height = c.style.alignSelf = ""); };
+    const anim = play(more, [{ height: from + "px" }, { height: to + "px" }], { duration: 420 });
+    anim ? anim.finished.then(done, done) : done();
+  });
 }
 
 // Certifications page with filters by issuer
