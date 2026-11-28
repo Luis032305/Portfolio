@@ -88,3 +88,4 @@ These make the site look AI-generated: emoji as icons, gradient text, purple-blu
 - Plain HTML, CSS and JavaScript. No frameworks or build step.
 - Keep comments to one short line.
 - Check `node --check js/script.js` after editing scripts.
+- The site sends a strict Content-Security-Policy (in `docker/nginx.conf.template` and `index.js`, keep both the same). Never use inline `<script>`, `on...=` handlers or `style=""` attributes; they are blocked. Use classes, `addEventListener`, `el.style.setProperty()` and `data-fail` on images for fallbacks. New outside hosts (fonts, embeds) must be added to the policy in both files.

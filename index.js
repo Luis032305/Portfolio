@@ -17,26 +17,34 @@ const types = {
   ".pdf": "application/pdf", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon"
 };
 
-// Same security headers as the nginx setup
+// Same security headers as the nginx setup (docker/nginx.conf.template)
 const security = {
+  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",
-  "X-Frame-Options": "SAMEORIGIN",
+  "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin"
 };
 
 // Send visitors on a broken link back to the home page
 const goHome = res => { res.writeHead(302, { Location: "/", ...security }); res.end(); };
 
 http.createServer((req, res) => {
-  if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD" }); return res.end(); }
+  if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD", ...security }); return res.end(); }
 
   // Work out which file was asked for, blocking anything outside the public folders
-  let rel;
-  try { rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, ""); } catch { return goHome(res); }
+  let asked;
+  try { asked = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return goHome(res); }
+  // Refuse backslashes and null bytes, which some systems treat as folder separators or string ends
+  if (/[\x5c\x00]/.test(asked)) return goHome(res);
+  // Check the path that will actually be opened, not the one that was typed
+  let rel = path.relative(root, path.resolve(root, "." + path.posix.normalize("/" + asked))).split(path.sep).join("/");
   if (rel === "") rel = "index.html";
   const file = path.resolve(root, rel);
-  const inside = file.startsWith(root + path.sep) && publicPaths.some(p => rel === p || rel.startsWith(p));
+  const inside = !rel.startsWith("..") && !path.isAbsolute(rel) && publicPaths.some(p => rel === p || rel.startsWith(p));
   if (!inside || rel.split("/").some(part => part.startsWith("."))) return goHome(res);
 
   fs.stat(file, (err, stat) => {

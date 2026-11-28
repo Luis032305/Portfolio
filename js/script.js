@@ -5,6 +5,14 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easeOut = "cubic-bezier(.2, .7, .1, 1)";
 const play = (el, frames, opts) => reduceMotion || !el ? null : el.animate(frames, { easing: easeOut, ...opts });
 
+// Broken pictures: try the backup file in data-fail once, otherwise remove them so the placeholder shows
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.fail) return;
+  if (img.dataset.fail === "remove") img.remove();
+  else { img.src = img.dataset.fail; img.dataset.fail = "remove"; }
+}, true);
+
 // Path back to the main folder ("" on the home page, "../" inside the html folder)
 const root = document.body.dataset.root || "";
 
@@ -81,14 +89,14 @@ const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComp
 // Add the header and footer to every page
 function renderChrome() {
   const current = document.body.dataset.page;
-  const navLinks = pages.map((p, i) => `<a href="${p.href}" style="--i:${i}"${p.id === current ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("");
+  const navLinks = pages.map(p => `<a href="${p.href}"${p.id === current ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("");
   const brand = `<a href="${url("index.html")}" class="brand"><span class="brand-mark">${profile.initials}</span><span class="brand-text"><strong>${profile.name}</strong><span>${profile.title}</span></span></a>`;
 
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="site-header">
       <div class="wrap header-inner">
         ${brand}
-        <nav class="nav" id="nav" aria-label="Main">${navLinks}<a class="nav-cta" href="#contact" style="--i:${pages.length}">Contact me</a></nav>
+        <nav class="nav" id="nav" aria-label="Main">${navLinks}<a class="nav-cta" href="#contact">Contact me</a></nav>
         <div class="header-tools">
           <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch between light and dark mode">${icon("moon", "moon")}${icon("sun", "sun")}</button>
           <a class="btn btn-accent btn-small header-cta" href="#contact">Contact</a>
@@ -107,9 +115,9 @@ function renderChrome() {
             <p>I'm open to software engineering roles, internships and freelance work. Send me a message and I'll get back to you.</p>
           </div>
           <div class="mail-card">
-            <span class="mono" style="color:var(--mist)">Email</span>
+            <span class="mono mail-label">Email</span>
             <div class="mail-row"><strong>${profile.email}</strong><button class="copy-btn" data-copy="${profile.email}" aria-label="Copy email address">Copy</button></div>
-            ${profile.phone ? `<span class="mono" style="color:var(--mist)">Phone</span>
+            ${profile.phone ? `<span class="mono mail-label">Phone</span>
             <div class="mail-row"><strong>${profile.phone}</strong><button class="copy-btn" data-copy="${profile.phone}" aria-label="Copy phone number">Copy</button></div>` : ""}
             <div class="actions">
               <a class="btn btn-accent" href="${gmailLink}" target="_blank" rel="noopener">Send via Gmail ${icon("arrow")}</a>
@@ -211,7 +219,7 @@ const techRows = p => [["Languages", p.languages || [], "chip lang"], ["Tools", 
 
 // Project card
 function projectCard(p, i) {
-  const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(p.title)} screenshot full size" onerror="this.remove()">` : "";
+  const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(p.title)} screenshot full size" data-fail="remove">` : "";
   const text = attr([p.title, p.desc, p.category, ...(p.languages || []), ...p.tags].join(" ").toLowerCase());
   return `
     <article class="pcard reveal" id="project-${i + 1}" data-cat="${attr(p.category)}" data-text="${text}">
@@ -237,12 +245,12 @@ function certCard(c) {
   const original = imagePath(c.file, folders.certificates);
   const kind = /\.pdf$/i.test(c.file) ? "PDF" : "image";
   // If a preview is missing, image certificates show the original and PDFs show the badge
-  const fallback = kind === "image" ? `this.onerror=null;this.src='${original}'` : "this.remove()";
+  const fallback = kind === "image" ? original : "remove";
   return `
     <article class="ccard reveal" data-group="${attr(c.group)}">
       <div class="ccard-media">
         <span class="seal">${icon("award")}</span>
-        <img src="${certPreview(c, "thumb")}" data-full="${certPreview(c, "full")}" data-file="${original}" alt="${attr(c.title)} certificate" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(c.title)} certificate full size" onerror="${fallback}">
+        <img src="${certPreview(c, "thumb")}" data-full="${certPreview(c, "full")}" data-file="${original}" alt="${attr(c.title)} certificate" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(c.title)} certificate full size" data-fail="${attr(fallback)}">
       </div>
       <div class="ccard-body">
         <div class="pcard-meta"><span class="pill ${c.status === "Attended" ? "pending" : ""}">${c.status}</span><span class="mono muted">${c.date}</span></div>
@@ -459,7 +467,7 @@ function renderResume() {
 function renderPortraits() {
   if (!profile.photo) return;
   document.querySelectorAll(".portrait").forEach(box => {
-    box.insertAdjacentHTML("beforeend", `<img src="${imagePath(profile.photo, folders.profile)}" alt="${attr(profile.name)}" onerror="this.remove()">`);
+    box.insertAdjacentHTML("beforeend", `<img src="${imagePath(profile.photo, folders.profile)}" alt="${attr(profile.name)}" data-fail="remove">`);
   });
 }
 
@@ -679,6 +687,8 @@ function setupJumpHighlights() {
 function setupMenu() {
   const btn = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
+  // Each link's place in the list staggers the menu animation
+  nav.querySelectorAll("a").forEach((a, i) => a.style.setProperty("--i", i));
   const set = open => {
     nav.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
