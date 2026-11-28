@@ -389,7 +389,7 @@ function renderResume() {
 
   document.getElementById("printBtn").addEventListener("click", () => print());
   // Hide the download button on the live site until resume.pdf is uploaded
-  const dl = document.querySelector("a[href$='resume.pdf']");
+  const dl = document.querySelector("a[href*='resume.pdf']");
   if (dl && location.protocol.startsWith("http")) fetch(dl.href, { method: "HEAD" }).then(r => { if (!r.ok) dl.remove(); }).catch(() => {});
 }
 
