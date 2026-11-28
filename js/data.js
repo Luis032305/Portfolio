@@ -17,26 +17,43 @@ const profile = {
   summary: "Aspiring software engineer studying BS Information Technology at San Sebastian College Recoletos de Cavite. I have led development on group projects in Java, C#, Python and C, and I've completed Cisco and Saylor Academy courses in networking, operating systems, data structures and software engineering."
 };
 
+// Resume page content, matching assets/resume.pdf (education comes from the experience list below)
+const resume = {
+  summary: "Aspiring software engineer and fourth-year BS Information Technology student who builds full-stack mobile and web applications with Flutter, PHP Laravel, JavaScript, and Supabase. Co-developing Kasavia, a heritage mobile app and web platform covering 4 Cavite municipalities, built for 4 LGU tourism offices as clients and reviewed by the NHCP, seeking a software engineering internship where I can build working, well-structured features from day one.",
+  expertise: ["Mobile App Development", "Database Design", "Role-Based Access Control", "Full-Stack Web Development", "System Architecture", "Agile Development", "REST API Development", "UI/UX Design", "Requirements Gathering"],
+  projects: [
+    {
+      title: "Kasavia – Heritage Mobile App & Website (Capstone Project)",
+      points: [
+        "Co-developing a Flutter mobile app and Laravel web admin that showcase the history and heritage of Cavite City, Kawit, Noveleta, and Rosario through an interactive map, timeline, gallery, and two heritage games with badges and a leaderboard.",
+        "Designed the three-layer system architecture (Flutter app, Laravel REST API, Supabase database) and the role-based web admin that lets the Super Admin and each LGU tourism office manage their own content."
+      ]
+    }
+  ],
+  hardSkills: ["Flutter & Dart", "PHP & Laravel", "JavaScript", "HTML & CSS", "Python", "Java", "C & C#", "MySQL & Supabase", "Figma (UI design)", "System architecture design"],
+  softSkills: ["Team collaboration", "Client communication", "Adaptability", "Problem-solving", "Attention to detail"]
+};
+
 // Skill groups shown on the Home, About and Resume pages (icon: code, globe, server or tools)
 const skillGroups = [
-  { name: "Programming", icon: "code", featured: true, items: ["Java", "C#", "Python", "C", "C++", "Object-oriented programming", "Data structures"] },
-  { name: "Web & Databases", icon: "globe", items: ["HTML & CSS", "JavaScript", "SQL Server (SSMS)", "MySQL", "Responsive design"] },
+  { name: "Programming", icon: "code", featured: true, items: ["Flutter & Dart", "PHP & Laravel", "Java", "C#", "Python", "C", "C++", "Object-oriented programming", "Data structures"] },
+  { name: "Web & Databases", icon: "globe", items: ["HTML & CSS", "JavaScript", "REST APIs", "Supabase", "SQL Server (SSMS)", "MySQL", "Responsive design"] },
   { name: "IT & Systems", icon: "server", items: ["Networking basics (CCNA ITN)", "Windows & Linux", "Operating systems", "Cybersecurity basics", "Linux command line"] },
-  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "VS Code", "MS Office (Excel, Word, PowerPoint)", "Leadership & team coordination", "Presentations & public speaking"] }
+  { name: "Tools & Teamwork", icon: "tools", items: ["Git & GitHub", "VS Code", "Figma (UI design)", "MS Office (Excel, Word, PowerPoint)", "Leadership & team coordination", "Presentations & public speaking"] }
 ];
 
 // Work and education (type is "work" or "education"); the Work section only shows once you add a "work" entry
 const experience = [
   {
-    type: "education", date: "2022 – Present", title: "BS Information Technology", org: "San Sebastian College Recoletos de Cavite", place: "Cavite City",
+    type: "education", date: "2023 – Present", title: "BS Information Technology – 4th Year", org: "San Sebastian College Recoletos de Cavite", place: "Cavite City",
     points: [
       "Coursework in programming, data structures, databases, networking, operating systems and information security.",
       "Main developer on group systems for school and small-business scenarios in Java, C#, Python and C."
     ]
   },
   {
-    type: "education", date: "2016 – 2022", title: "TVL – Information and Communications Technology", org: "Rosario Institute", place: "Rosario, Cavite",
-    points: ["Graduated with honors."]
+    type: "education", date: "2017 – 2023", title: "Junior and Senior High School (Grades 7–12)", org: "Rosario Institute", place: "Rosario, Cavite",
+    points: ["Senior High Strand: TVL – Information and Communications Technology (ICT).", "Graduated with honors."]
   }
 ];
 
@@ -82,6 +99,11 @@ const certifications = [
 
 // Projects, newest first; years are rough estimates (languages are the programming languages used, tags are tools and topics; category: Software or Web; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
 const projects = [
+  {
+    title: "Kasavia", category: "Web", year: "2026",
+    desc: "A mobile app and web admin for the history and heritage of the First District of Cavite: Cavite City, Kawit, Noveleta and Rosario. It has a heritage map, a timeline, a gallery, word and picture puzzle games, badges and a leaderboard. Built for 4 LGU tourism offices as clients and reviewed by the NHCP. Group capstone project where I designed the system architecture, built the Laravel backend and role-based web admin, and worked on the Flutter mobile app.",
+    languages: ["PHP", "Dart", "JavaScript", "HTML", "CSS", "SQL"], tags: ["Laravel", "Flutter", "Supabase (PostgreSQL)", "REST API"], image: "", github: "", live: ""
+  },
   {
     title: "Personal Portfolio", category: "Web", year: "2026", featured: true,
     desc: "This website. A multi-page portfolio with light and dark modes, a mobile layout and a certificate gallery, built with plain HTML, CSS and JavaScript and deployed with Docker.",

@@ -23,8 +23,8 @@ server {
         try_files $uri $uri/ =404;
     }
 
-    # Pages always check for a newer version so updates show right away
-    location ~* \.html$ {
+    # Pages, styles and scripts always check for a newer version so updates show right away
+    location ~* \.(html|css|js)$ {
         add_header Cache-Control "no-cache";
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-Frame-Options "SAMEORIGIN" always;
@@ -32,8 +32,8 @@ server {
         add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
     }
 
-    # Let browsers cache images, styles, scripts and certificates for an hour
-    location ~* \.(css|js|svg|png|jpg|jpeg|webp|pdf)$ {
+    # Let browsers cache images and certificates for an hour
+    location ~* \.(svg|png|jpg|jpeg|webp|pdf)$ {
         expires 1h;
         add_header X-Content-Type-Options "nosniff" always;
     }

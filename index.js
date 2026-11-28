@@ -44,7 +44,7 @@ http.createServer((req, res) => {
     const ext = path.extname(file).toLowerCase();
     const headers = {
       "Content-Type": types[ext] || "application/octet-stream",
-      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
+      "Cache-Control": [".html", ".css", ".js"].includes(ext) ? "no-cache" : "public, max-age=3600",
       "Last-Modified": stat.mtime.toUTCString(),
       ...security
     };

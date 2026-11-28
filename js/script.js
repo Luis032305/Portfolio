@@ -50,6 +50,7 @@ const iconPaths = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   grad: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
@@ -74,6 +75,8 @@ const localTime = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit"
 
 // Phone number in the format phones dial, like +639614359960
 const telLink = (profile.phone || "").replace(/[^\d+]/g, "");
+// Opens a new Gmail message to you in the browser
+const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
 
 // Add the header and footer to every page
 function renderChrome() {
@@ -109,7 +112,8 @@ function renderChrome() {
             ${profile.phone ? `<span class="mono" style="color:var(--mist)">Phone</span>
             <div class="mail-row"><strong>${profile.phone}</strong><button class="copy-btn" data-copy="${profile.phone}" aria-label="Copy phone number">Copy</button></div>` : ""}
             <div class="actions">
-              <a class="btn btn-accent" href="mailto:${profile.email}">Send an email ${icon("arrow")}</a>
+              <a class="btn btn-accent" href="${gmailLink}" target="_blank" rel="noopener">Send via Gmail ${icon("arrow")}</a>
+              <a class="btn btn-ghost" href="mailto:${profile.email}">${icon("mail")} Email app</a>
               ${profile.phone ? `<a class="btn btn-ghost" href="tel:${telLink}">${icon("phone")} Call</a>` : ""}
               <a class="btn btn-ghost" href="${profile.linkedin}" target="_blank" rel="noopener">${icon("linkedin")} LinkedIn</a>
             </div>
@@ -373,14 +377,14 @@ function renderResume() {
       <div><h1>${profile.fullName || profile.name}</h1><p class="r-title">${profile.title}</p></div>
       <div class="r-contact">${profile.email}<br>${profile.phone ? profile.phone + "<br>" : ""}${profile.location}<br>${profile.github.replace("https://", "")}<br>${profile.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</div>
     </header>
-    <section><h2>Profile</h2><p>${profile.summary}</p></section>
+    <section><h2>Summary</h2><p>${resume.summary}</p></section>
+    <section><h2>Expertise</h2><ul class="r-list">${resume.expertise.map(x => `<li>${x}</li>`).join("")}</ul></section>
     ${experience.some(e => e.type === "work") ? `<section><h2>Experience</h2><div>${experience.filter(e => e.type === "work").map(entry).join("")}</div></section>` : ""}
+    <section><h2>Projects</h2><div>${resume.projects.map(p => `<div class="r-item"><strong>${p.title}</strong><ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>
     <section><h2>Education</h2><div>${experience.filter(e => e.type === "education").map(entry).join("")}</div></section>
-    <section><h2>Projects</h2><div>${projects.map(p => `<div class="r-item"><div class="r-head"><strong>${p.title}</strong><span class="mono">${(p.languages || []).join(" · ")}</span></div><p>${p.desc}${p.tags.length ? ` Tools: ${p.tags.join(", ")}.` : ""}</p></div>`).join("")}</div></section>
-    <section><h2>Skills</h2><div class="r-skills">${skillGroups.map(g => `<div><strong>${g.name}</strong><p>${g.items.join(", ")}</p></div>`).join("")}</div></section>
-    <section><h2>Certifications</h2><div>
-      ${["Cisco", "Saylor Academy"].map(g => `<div class="r-item"><strong>${g === "Cisco" ? "Cisco Networking Academy" : g}</strong><p>${certifications.filter(c => c.group === g).map(c => `${c.title} (${c.date})`).join("; ")}</p></div>`).join("")}
-      <div class="r-item"><strong>Seminars</strong><p>Attended ${certifications.filter(c => c.group === "Seminars").length} IT seminars at San Sebastian College Recoletos de Cavite (2024–2025), including DevOps, Data Architecture, Server Virtualization and Disaster Recovery, and Python Game Development using PyGame.</p></div>
+    <section><h2>Skills</h2><div class="r-skills">
+      <div><strong>Hard skills</strong><ul class="r-list r-list-2">${resume.hardSkills.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div><strong>Soft skills</strong><ul class="r-list r-list-1">${resume.softSkills.map(x => `<li>${x}</li>`).join("")}</ul></div>
     </div></section>`;
 
   document.getElementById("printBtn").addEventListener("click", () => print());
