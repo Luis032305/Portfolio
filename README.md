@@ -26,7 +26,7 @@ Dockerfile                       Builds the site into a Docker image
 - **Work experience:** add an entry with `type: "work"` to `experience` in `js/data.js`. The Work section appears on its own once there is one.
 - **Projects:** save the screenshot in `assets/images/projects/` and set `image` to its file name.
 - **Certificates:** see `assets/images/certificates/README.txt`.
-- **Resume PDF:** after changing your details, open the Resume page, choose **Print or save as PDF**, and save it over `assets/resume.pdf`.
+- **Resume PDF:** after changing your details, run `node tools/resume-pdf.mjs`. It saves the Resume page's print layout over `assets/resume.pdf`, so **Download PDF** always matches **Print** (needs Microsoft Edge; set `EDGE` to use Chrome instead).
 
 ## Deploying on Render
 

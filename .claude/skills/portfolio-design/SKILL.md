@@ -14,6 +14,7 @@ Read this before changing anything visual. New work should look like it was alwa
 - `css/style.css`: every style. Colour tokens are at the top.
 - `index.html` is the home page. All other pages live in `html/` and set `data-root="../"` on `<body>`.
 - Images go in `assets/images/profile`, `assets/images/projects` and `assets/images/certificates`.
+- `assets/resume.pdf` is generated from the Resume page's print layout. After changing anything the resume shows, run `node tools/resume-pdf.mjs` so Download PDF matches Print.
 
 ## Colour
 
