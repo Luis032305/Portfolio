@@ -8,6 +8,9 @@ server {
     # Don't show the nginx version in errors and headers
     server_tokens off;
 
+    # Redirect with just the path ("/"), not nginx's own http address and internal port
+    absolute_redirect off;
+
     # Only allow GET and HEAD; the site has no forms or uploads
     if ($request_method !~ ^(GET|HEAD)$) {
         return 405;
