@@ -504,6 +504,16 @@ body::before {
   .site-footer { margin-top: 72px; padding-top: 56px; }
 }
 
+/* Bigger tap areas on phones and touch screens, without changing the look */
+@media (max-width: 600px), (pointer: coarse) {
+  .footer-cols ul { gap: 0; }
+  .footer-cols a, .footer-bottom button { display: inline-flex; align-items: center; min-height: 40px; }
+  .copy-btn { min-height: 40px; }
+  .search input { align-self: stretch; }
+  .link-arrow, .pcard .links a, .crumbs a, a.pill { position: relative; }
+  .link-arrow::after, .pcard .links a::after, .crumbs a::after, a.pill::after { content: ""; position: absolute; inset: -8px -6px; }
+}
+
 /* Viewer on phones */
 @media (max-width: 700px) {
   .viewer { grid-template-rows: 56px minmax(0, 1fr) auto auto minmax(0, 1fr) 86px; padding-inline: 12px; }
