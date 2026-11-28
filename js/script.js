@@ -75,8 +75,9 @@ function icon(name, extra = "") {
   return `<svg class="i ${extra}" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name] || ""}</svg>`;
 }
 
-// Pick an icon for each project category
-const categoryIcon = { Software: "code", Web: "globe", IT: "server" };
+// Pick an icon for each project category; a project can have one category or a list, like ["Web", "Mobile"]
+const categoryIcon = { Software: "code", Web: "globe", Mobile: "phone", IT: "server" };
+const cats = p => [].concat(p.category);
 
 // Current time in your timezone, like 14:05
 const localTime = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: profile.timezone });
@@ -220,15 +221,15 @@ const techRows = p => [["Languages", p.languages || [], "chip lang"], ["Tools", 
 // Project card
 function projectCard(p, i) {
   const shot = p.image ? `<img src="${imagePath(p.image, folders.projects)}" alt="${attr(p.title)} screenshot" loading="lazy" tabindex="0" role="button" aria-label="View ${attr(p.title)} screenshot full size" data-fail="remove">` : "";
-  const text = attr([p.title, p.desc, p.category, ...(p.languages || []), ...p.tags].join(" ").toLowerCase());
+  const text = attr([p.title, p.desc, ...cats(p), ...(p.languages || []), ...p.tags].join(" ").toLowerCase());
   return `
-    <article class="pcard reveal" id="project-${i + 1}" data-cat="${attr(p.category)}" data-text="${text}">
+    <article class="pcard reveal" id="project-${i + 1}" data-cat="${attr(cats(p).join("|"))}" data-text="${text}">
       <div class="pcard-media">
-        <div class="ph"><span class="ph-icon">${icon(categoryIcon[p.category] || "tools")}</span><span class="mono">${p.category} project</span></div>
+        <div class="ph"><span class="ph-icon">${icon(categoryIcon[cats(p)[0]] || "tools")}</span><span class="mono">${cats(p).join(" & ")} project</span></div>
         ${shot}
       </div>
       <div class="pcard-body">
-        <div class="pcard-meta"><span class="pill">${p.category}</span><span class="mono muted">${p.year || ""}</span></div>
+        <div class="pcard-meta"><span class="pills">${cats(p).map(c => `<span class="pill">${c}</span>`).join("")}</span><span class="mono muted">${p.year || ""}</span></div>
         <h3>${p.title}</h3>
         <div class="pcard-more"><p>${p.desc}</p>${techRows(p)}</div>
         <button class="link-arrow more-btn" aria-expanded="false" hidden><span>Read more</span> ${icon("down")}</button>
@@ -287,7 +288,7 @@ function renderCaps() {
 
 // Filter buttons with counts, used on the projects and certifications pages
 function setupFilters(bar, items, key, values, onChange) {
-  const count = v => v === "All" ? items.length : items.filter(x => x[key] === v).length;
+  const count = v => v === "All" ? items.length : items.filter(x => [].concat(x[key]).includes(v)).length;
   bar.innerHTML = ["All", ...values].map(v => `<button class="${v === "All" ? "active" : ""}" data-value="${attr(v)}" aria-pressed="${v === "All"}">${v}<span class="count">${count(v)}</span></button>`).join("");
   bar.addEventListener("click", e => {
     const btn = e.target.closest("button");
@@ -326,14 +327,14 @@ function renderProjectsPage() {
   // Filter buttons replay the whole list; typing only animates cards that come back
   const apply = async all => {
     const q = search.value.trim().toLowerCase();
-    const shown = await swapCards([...grid.querySelectorAll(".pcard")], card => (active === "All" || card.dataset.cat === active) && card.dataset.text.includes(q), all);
+    const shown = await swapCards([...grid.querySelectorAll(".pcard")], card => (active === "All" || card.dataset.cat.split("|").includes(active)) && card.dataset.text.includes(q), all);
     if (shown === null) return;
     fitCards(grid);
     const wasEmpty = empty.classList.contains("show");
     empty.classList.toggle("show", shown === 0);
     if (shown === 0 && !wasEmpty) play(empty, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 360 });
   };
-  setupFilters(document.getElementById("filters"), projects, "category", [...new Set(projects.map(p => p.category))], v => { active = v; apply(true); });
+  setupFilters(document.getElementById("filters"), projects, "category", [...new Set(projects.flatMap(cats))], v => { active = v; apply(true); });
   search.addEventListener("input", () => apply(false));
   setupReadMore(grid);
 }
@@ -425,7 +426,7 @@ function renderExperience() {
   edu.innerHTML = experience.filter(e => e.type === "education").map(item).join("");
   document.getElementById("projectList").innerHTML = projects.map((p, i) => `
     <div class="tl-item reveal">
-      <div class="tl-head"><h3>${p.title}</h3><span class="pill">${p.category}</span></div>
+      <div class="tl-head"><h3>${p.title}</h3><span class="pills">${cats(p).map(c => `<span class="pill">${c}</span>`).join("")}</span></div>
       <p class="tl-org"><strong>Languages:</strong> ${(p.languages || []).join(", ")}${p.tags.length ? ` · <strong>Tools:</strong> ${p.tags.join(", ")}` : ""}</p>
       <ul><li>${p.desc}</li></ul>
       <a class="link-arrow tl-link" href="projects.html#project-${i + 1}">See project ${icon("arrow")}</a>

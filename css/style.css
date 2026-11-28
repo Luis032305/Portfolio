@@ -171,6 +171,7 @@ body::before {
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--chip); color: var(--ink-2); font-size: .84rem; font-weight: 500; }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 600; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text); }
+.pills { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .pill.pending { background: var(--chip); color: var(--muted); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sea); flex-shrink: 0; }
 .dot.live { animation: pulse 2.2s infinite; }

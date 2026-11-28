@@ -97,10 +97,10 @@ const certifications = [
   {title: "Server Virtualization and Disaster Recovery", issuer: "San Sebastian College Recoletos de Cavite, IT Days 2024", group: "Seminars", date: "Apr 2024", status: "Attended", credentialId: "", file: "Seminar 2024 - Server Virtualization and Disaster Recovery Certificate.pdf", skills: []}
 ];
 
-// Projects, newest first; years are rough estimates (languages are the programming languages used, tags are tools and topics; category: Software or Web; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
+// Projects, newest first; years are rough estimates (languages are the programming languages used, tags are tools and topics; category: Software, Web or Mobile, or a list like ["Web", "Mobile"]; featured ones show on the home page; image is the screenshot's file name inside assets/images/projects)
 const projects = [
   {
-    title: "Kasavia", category: "Web", year: "2026",
+    title: "Kasavia", category: ["Web", "Mobile"], year: "2026",
     desc: "A mobile app and web admin for the history and heritage of the First District of Cavite: Cavite City, Kawit, Noveleta and Rosario. It has a heritage map, a timeline, a gallery, word and picture puzzle games, badges and a leaderboard. Built for 4 LGU tourism offices as clients and reviewed by the NHCP. Group capstone project where I designed the system architecture, built the Laravel backend and role-based web admin, and worked on the Flutter mobile app.",
     languages: ["PHP", "Dart", "JavaScript", "HTML", "CSS", "SQL"], tags: ["Laravel", "Flutter", "Supabase (PostgreSQL)", "REST API"], image: "kasavia.jpg", github: "", live: ""
   },
